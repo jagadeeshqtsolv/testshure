@@ -1,0 +1,49 @@
+{
+  "id": "d9e31e3e-4f9a-45df-967a-afcce7be4237",
+  "testPlanId": "e37a8669-9fba-4005-a6dc-a63f11541a18",
+  "requirementId": "2d9540d6-be02-459d-8e80-2a6e8b6840ff",
+  "suiteName": "Browse the Shure India home page",
+  "case": {
+    "id": "d9e31e3e-4f9a-45df-967a-afcce7be4237",
+    "title": "Use footer products shortcut to open products landing page",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "1",
+        "action": "openUrl",
+        "targetDescription": "Open Shure India homepage",
+        "value": "https://www.shure.com/en-IN"
+      },
+      {
+        "id": "2",
+        "action": "scrollIntoView",
+        "targetDescription": "Footer products button",
+        "screenName": "HomePage",
+        "pageObjectMethod": "scrollProductsButtonIntoView"
+      },
+      {
+        "id": "3",
+        "action": "tap",
+        "targetDescription": "Open footer Products button",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickProductsButton"
+      },
+      {
+        "id": "4",
+        "action": "assertVisible",
+        "targetDescription": "Products page heading",
+        "screenName": "ProductsPage",
+        "pageObjectMethod": "expectSuperiorProductsForEveryVisible"
+      }
+    ],
+    "tags": [
+      "@functional",
+      "@e2e",
+      "@regression"
+    ]
+  }
+}

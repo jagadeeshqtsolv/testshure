@@ -1,0 +1,56 @@
+{
+  "id": "d6966a33-7848-4efb-b70f-d5f2ad5d067d",
+  "testPlanId": "e37a8669-9fba-4005-a6dc-a63f11541a18",
+  "requirementId": "2d9540d6-be02-459d-8e80-2a6e8b6840ff",
+  "suiteName": "Browse the Shure India home page",
+  "case": {
+    "id": "d6966a33-7848-4efb-b70f-d5f2ad5d067d",
+    "title": "Submit very long search query",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "1",
+        "action": "openUrl",
+        "targetDescription": "Open Shure India homepage",
+        "value": "https://www.shure.com/en-IN"
+      },
+      {
+        "id": "2",
+        "action": "fill",
+        "targetDescription": "Enter very long search query",
+        "screenName": "HomePage",
+        "pageObjectMethod": "fillSearch",
+        "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "3",
+        "action": "tap",
+        "targetDescription": "Submit long query",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickSearchIcon"
+      },
+      {
+        "id": "4",
+        "action": "wait",
+        "targetDescription": "Wait for handled response",
+        "value": "2000"
+      },
+      {
+        "id": "5",
+        "action": "assertVisible",
+        "targetDescription": "Application remains stable after long search query",
+        "screenName": "HomePage",
+        "pageObjectMethod": "expectSearchVisible"
+      }
+    ],
+    "tags": [
+      "@edgecase",
+      "@negative",
+      "@regression"
+    ]
+  }
+}

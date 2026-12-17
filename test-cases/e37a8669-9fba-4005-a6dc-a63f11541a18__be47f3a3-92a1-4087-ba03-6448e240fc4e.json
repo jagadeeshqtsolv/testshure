@@ -1,0 +1,48 @@
+{
+  "id": "be47f3a3-92a1-4087-ba03-6448e240fc4e",
+  "testPlanId": "e37a8669-9fba-4005-a6dc-a63f11541a18",
+  "requirementId": "2d9540d6-be02-459d-8e80-2a6e8b6840ff",
+  "suiteName": "Browse the Shure India home page",
+  "case": {
+    "id": "be47f3a3-92a1-4087-ba03-6448e240fc4e",
+    "title": "Open cookie settings from banner",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "1",
+        "action": "openUrl",
+        "targetDescription": "Open Shure India homepage",
+        "value": "https://www.shure.com/en-IN"
+      },
+      {
+        "id": "2",
+        "action": "assertVisible",
+        "targetDescription": "Cookie settings button",
+        "screenName": "HomePage",
+        "pageObjectMethod": "expectCookieSettingsVisible"
+      },
+      {
+        "id": "3",
+        "action": "tap",
+        "targetDescription": "Open cookie settings",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickCookieSettings"
+      },
+      {
+        "id": "4",
+        "action": "assertVisible",
+        "targetDescription": "Cookie dialog title or settings content",
+        "screenName": "HomePage",
+        "pageObjectMethod": "expectCybotCookiebotDialogBodyContentTitleVisible"
+      }
+    ],
+    "tags": [
+      "@functional",
+      "@regression"
+    ]
+  }
+}

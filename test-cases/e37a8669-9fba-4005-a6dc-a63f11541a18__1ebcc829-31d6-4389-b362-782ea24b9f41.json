@@ -1,0 +1,55 @@
+{
+  "id": "1ebcc829-31d6-4389-b362-782ea24b9f41",
+  "testPlanId": "e37a8669-9fba-4005-a6dc-a63f11541a18",
+  "requirementId": "2d9540d6-be02-459d-8e80-2a6e8b6840ff",
+  "suiteName": "Browse the Shure India home page",
+  "case": {
+    "id": "1ebcc829-31d6-4389-b362-782ea24b9f41",
+    "title": "Submit empty search from homepage",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "1",
+        "action": "openUrl",
+        "targetDescription": "Open Shure India homepage",
+        "value": "https://www.shure.com/en-IN"
+      },
+      {
+        "id": "2",
+        "action": "clear",
+        "targetDescription": "Ensure search field is empty",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clearSearch"
+      },
+      {
+        "id": "3",
+        "action": "tap",
+        "targetDescription": "Submit empty search",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickSearchIcon"
+      },
+      {
+        "id": "4",
+        "action": "wait",
+        "targetDescription": "Wait for result or no-op behavior",
+        "value": "1500"
+      },
+      {
+        "id": "5",
+        "action": "assertVisible",
+        "targetDescription": "Homepage search field remains available or search page loads safely",
+        "screenName": "HomePage",
+        "pageObjectMethod": "expectSearchVisible"
+      }
+    ],
+    "tags": [
+      "@negative",
+      "@edgecase",
+      "@regression"
+    ]
+  }
+}

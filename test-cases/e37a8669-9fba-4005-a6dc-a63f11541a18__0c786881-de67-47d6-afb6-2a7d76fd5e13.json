@@ -1,0 +1,48 @@
+{
+  "id": "0c786881-de67-47d6-afb6-2a7d76fd5e13",
+  "testPlanId": "e37a8669-9fba-4005-a6dc-a63f11541a18",
+  "requirementId": "2d9540d6-be02-459d-8e80-2a6e8b6840ff",
+  "suiteName": "Browse the Shure India home page",
+  "case": {
+    "id": "0c786881-de67-47d6-afb6-2a7d76fd5e13",
+    "title": "Open Privacy Policy from cookie banner",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "1",
+        "action": "openUrl",
+        "targetDescription": "Open Shure India homepage",
+        "value": "https://www.shure.com/en-IN"
+      },
+      {
+        "id": "2",
+        "action": "tap",
+        "targetDescription": "Open Privacy Policy from cookie banner",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickPrivacyPolicy"
+      },
+      {
+        "id": "3",
+        "action": "wait",
+        "targetDescription": "Wait for privacy policy navigation",
+        "value": "2000"
+      },
+      {
+        "id": "4",
+        "action": "assertContainsText",
+        "targetDescription": "Current URL",
+        "locatorHint": "document.location.href",
+        "assertion": "privacy"
+      }
+    ],
+    "tags": [
+      "@functional",
+      "@e2e",
+      "@regression"
+    ]
+  }
+}

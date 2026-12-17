@@ -1,0 +1,56 @@
+{
+  "id": "469da284-6d8a-46ff-b641-293a413ec41c",
+  "testPlanId": "e37a8669-9fba-4005-a6dc-a63f11541a18",
+  "requirementId": "2d9540d6-be02-459d-8e80-2a6e8b6840ff",
+  "suiteName": "Browse the Shure India home page",
+  "case": {
+    "id": "469da284-6d8a-46ff-b641-293a413ec41c",
+    "title": "Submit whitespace-only search from homepage",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "1",
+        "action": "openUrl",
+        "targetDescription": "Open Shure India homepage",
+        "value": "https://www.shure.com/en-IN"
+      },
+      {
+        "id": "2",
+        "action": "fill",
+        "targetDescription": "Enter whitespace only in search",
+        "screenName": "HomePage",
+        "pageObjectMethod": "fillSearch",
+        "value": "   "
+      },
+      {
+        "id": "3",
+        "action": "tap",
+        "targetDescription": "Submit whitespace search",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickSearchIcon"
+      },
+      {
+        "id": "4",
+        "action": "wait",
+        "targetDescription": "Wait for result or no-op behavior",
+        "value": "1500"
+      },
+      {
+        "id": "5",
+        "action": "assertVisible",
+        "targetDescription": "Application remains stable after invalid search input",
+        "screenName": "HomePage",
+        "pageObjectMethod": "expectSearchVisible"
+      }
+    ],
+    "tags": [
+      "@negative",
+      "@edgecase",
+      "@regression"
+    ]
+  }
+}

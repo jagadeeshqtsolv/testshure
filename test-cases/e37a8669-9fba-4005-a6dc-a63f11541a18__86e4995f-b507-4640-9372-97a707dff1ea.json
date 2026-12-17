@@ -1,0 +1,56 @@
+{
+  "id": "86e4995f-b507-4640-9372-97a707dff1ea",
+  "testPlanId": "e37a8669-9fba-4005-a6dc-a63f11541a18",
+  "requirementId": "2d9540d6-be02-459d-8e80-2a6e8b6840ff",
+  "suiteName": "Browse the Shure India home page",
+  "case": {
+    "id": "86e4995f-b507-4640-9372-97a707dff1ea",
+    "title": "Navigate to In-Ear Monitoring category from homepage category links",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "1",
+        "action": "openUrl",
+        "targetDescription": "Open Shure India homepage",
+        "value": "https://www.shure.com/en-IN"
+      },
+      {
+        "id": "2",
+        "action": "tap",
+        "targetDescription": "Accept cookies if shown",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickAccept"
+      },
+      {
+        "id": "3",
+        "action": "scrollIntoView",
+        "targetDescription": "In-Ear Monitoring category link",
+        "screenName": "HomePage",
+        "pageObjectMethod": "scrollLinkToEnInProductsInEarMonitoringIntoView"
+      },
+      {
+        "id": "4",
+        "action": "tap",
+        "targetDescription": "Open In-Ear Monitoring category",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickLinkToEnInProductsInEarMonitoring"
+      },
+      {
+        "id": "5",
+        "action": "assertVisible",
+        "targetDescription": "In-Ear Monitoring page heading",
+        "screenName": "InEarMonitoringPage",
+        "pageObjectMethod": "expectInEarMonitoringSystemsVisible"
+      }
+    ],
+    "tags": [
+      "@functional",
+      "@e2e",
+      "@regression"
+    ]
+  }
+}

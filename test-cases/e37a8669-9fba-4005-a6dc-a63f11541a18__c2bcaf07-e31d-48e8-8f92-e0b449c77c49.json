@@ -1,0 +1,49 @@
+{
+  "id": "c2bcaf07-e31d-48e8-8f92-e0b449c77c49",
+  "testPlanId": "e37a8669-9fba-4005-a6dc-a63f11541a18",
+  "requirementId": "2d9540d6-be02-459d-8e80-2a6e8b6840ff",
+  "suiteName": "Browse the Shure India home page",
+  "case": {
+    "id": "c2bcaf07-e31d-48e8-8f92-e0b449c77c49",
+    "title": "Use footer About Shure shortcut to open About Us",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "1",
+        "action": "openUrl",
+        "targetDescription": "Open Shure India homepage",
+        "value": "https://www.shure.com/en-IN"
+      },
+      {
+        "id": "2",
+        "action": "scrollIntoView",
+        "targetDescription": "Footer About Shure button",
+        "screenName": "HomePage",
+        "pageObjectMethod": "scrollAboutShureIntoView"
+      },
+      {
+        "id": "3",
+        "action": "tap",
+        "targetDescription": "Open footer About Shure",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickAboutShure"
+      },
+      {
+        "id": "4",
+        "action": "assertVisible",
+        "targetDescription": "About Us footer link section content",
+        "screenName": "AccessoriesPage",
+        "pageObjectMethod": "expectLinkToEnInAboutUsVisible"
+      }
+    ],
+    "tags": [
+      "@functional",
+      "@e2e",
+      "@regression"
+    ]
+  }
+}

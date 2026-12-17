@@ -1,0 +1,91 @@
+{
+  "id": "b86a7760-05ea-48fc-a5c0-2ffede73adec",
+  "testPlanId": "e37a8669-9fba-4005-a6dc-a63f11541a18",
+  "requirementId": "2d9540d6-be02-459d-8e80-2a6e8b6840ff",
+  "suiteName": "Browse the Shure India home page",
+  "case": {
+    "id": "b86a7760-05ea-48fc-a5c0-2ffede73adec",
+    "title": "Load homepage and verify core home controls are visible",
+    "priority": "P0",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "1",
+        "action": "openUrl",
+        "targetDescription": "Open Shure India homepage",
+        "value": "https://www.shure.com/en-IN"
+      },
+      {
+        "id": "2",
+        "action": "assertVisible",
+        "targetDescription": "Shure logo",
+        "screenName": "HomePage",
+        "pageObjectMethod": "expectLogoVisible"
+      },
+      {
+        "id": "3",
+        "action": "assertVisible",
+        "targetDescription": "Cookie banner trigger or banner container",
+        "screenName": "HomePage",
+        "pageObjectMethod": "expectCookiebotByUsercentricsVisible"
+      },
+      {
+        "id": "4",
+        "action": "assertVisible",
+        "targetDescription": "Products top navigation",
+        "screenName": "HomePage",
+        "pageObjectMethod": "expectProductsVisible"
+      },
+      {
+        "id": "5",
+        "action": "assertVisible",
+        "targetDescription": "Discover top navigation",
+        "screenName": "HomePage",
+        "pageObjectMethod": "expectDiscoverVisible"
+      },
+      {
+        "id": "6",
+        "action": "assertVisible",
+        "targetDescription": "Support top navigation",
+        "screenName": "HomePage",
+        "pageObjectMethod": "expectSupportVisible"
+      },
+      {
+        "id": "7",
+        "action": "assertVisible",
+        "targetDescription": "Search field",
+        "screenName": "HomePage",
+        "pageObjectMethod": "expectSearchVisible"
+      },
+      {
+        "id": "8",
+        "action": "assertVisible",
+        "targetDescription": "Homepage hero content",
+        "screenName": "HomePage",
+        "pageObjectMethod": "expectTurnTheTableVisible"
+      },
+      {
+        "id": "9",
+        "action": "assertVisible",
+        "targetDescription": "Featured Products section",
+        "screenName": "HomePage",
+        "pageObjectMethod": "expectFeaturedProductsVisible"
+      },
+      {
+        "id": "10",
+        "action": "assertVisible",
+        "targetDescription": "Shure Insights section",
+        "screenName": "HomePage",
+        "pageObjectMethod": "expectShureInsightsVisible"
+      }
+    ],
+    "tags": [
+      "@smoke",
+      "@functional",
+      "@regression"
+    ]
+  }
+}

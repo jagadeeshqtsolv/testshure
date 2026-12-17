@@ -1,0 +1,49 @@
+{
+  "id": "54b3925f-e101-420d-9956-92f98c58fd7b",
+  "testPlanId": "e37a8669-9fba-4005-a6dc-a63f11541a18",
+  "requirementId": "2d9540d6-be02-459d-8e80-2a6e8b6840ff",
+  "suiteName": "Browse the Shure India home page",
+  "case": {
+    "id": "54b3925f-e101-420d-9956-92f98c58fd7b",
+    "title": "Skip to Content link is visible and usable",
+    "priority": "P2",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "1",
+        "action": "openUrl",
+        "targetDescription": "Open Shure India homepage",
+        "value": "https://www.shure.com/en-IN"
+      },
+      {
+        "id": "2",
+        "action": "assertVisible",
+        "targetDescription": "Skip to Content link",
+        "screenName": "HomePage",
+        "pageObjectMethod": "expectSkipToContentVisible"
+      },
+      {
+        "id": "3",
+        "action": "tap",
+        "targetDescription": "Use Skip to Content link",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickSkipToContent"
+      },
+      {
+        "id": "4",
+        "action": "assertVisible",
+        "targetDescription": "Main homepage content remains visible after skip action",
+        "screenName": "HomePage",
+        "pageObjectMethod": "expectTurnTheTableVisible"
+      }
+    ],
+    "tags": [
+      "@functional",
+      "@accessibility",
+      "@regression"
+    ]
+  }
+}

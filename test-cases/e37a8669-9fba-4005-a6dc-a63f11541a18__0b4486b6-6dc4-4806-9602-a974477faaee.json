@@ -1,0 +1,49 @@
+{
+  "id": "0b4486b6-6dc4-4806-9602-a974477faaee",
+  "testPlanId": "e37a8669-9fba-4005-a6dc-a63f11541a18",
+  "requirementId": "2d9540d6-be02-459d-8e80-2a6e8b6840ff",
+  "suiteName": "Browse the Shure India home page",
+  "case": {
+    "id": "0b4486b6-6dc4-4806-9602-a974477faaee",
+    "title": "Use footer Support shortcut to open support links",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "1",
+        "action": "openUrl",
+        "targetDescription": "Open Shure India homepage",
+        "value": "https://www.shure.com/en-IN"
+      },
+      {
+        "id": "2",
+        "action": "scrollIntoView",
+        "targetDescription": "Footer Support button",
+        "screenName": "HomePage",
+        "pageObjectMethod": "scrollSupportButtonIntoView"
+      },
+      {
+        "id": "3",
+        "action": "tap",
+        "targetDescription": "Open footer Support",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickSupportButton"
+      },
+      {
+        "id": "4",
+        "action": "assertVisible",
+        "targetDescription": "Support links section content",
+        "screenName": "AccessoriesPage",
+        "pageObjectMethod": "expectLinkToEnInSupportVisible"
+      }
+    ],
+    "tags": [
+      "@functional",
+      "@e2e",
+      "@regression"
+    ]
+  }
+}

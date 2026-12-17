@@ -1,0 +1,48 @@
+{
+  "id": "c1a2f01e-6b83-44b0-a4d0-a4be169b2f51",
+  "testPlanId": "e37a8669-9fba-4005-a6dc-a63f11541a18",
+  "requirementId": "2d9540d6-be02-459d-8e80-2a6e8b6840ff",
+  "suiteName": "Browse the Shure India home page",
+  "case": {
+    "id": "c1a2f01e-6b83-44b0-a4d0-a4be169b2f51",
+    "title": "Homepage remains stable when cookie continue without accepting is clicked more than once rapidly",
+    "priority": "P2",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "1",
+        "action": "openUrl",
+        "targetDescription": "Open Shure India homepage",
+        "value": "https://www.shure.com/en-IN"
+      },
+      {
+        "id": "2",
+        "action": "doubleTap",
+        "targetDescription": "Double click Continue without accepting",
+        "screenName": "HomePage",
+        "pageObjectMethod": "doubleClickContinueWithoutAccepting"
+      },
+      {
+        "id": "3",
+        "action": "wait",
+        "targetDescription": "Wait for page to settle",
+        "value": "1000"
+      },
+      {
+        "id": "4",
+        "action": "assertVisible",
+        "targetDescription": "Homepage remains usable",
+        "screenName": "HomePage",
+        "pageObjectMethod": "expectSearchVisible"
+      }
+    ],
+    "tags": [
+      "@edgecase",
+      "@negative",
+      "@regression"
+    ]
+  }
+}

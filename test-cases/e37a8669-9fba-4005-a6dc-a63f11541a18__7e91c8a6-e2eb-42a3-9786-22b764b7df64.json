@@ -1,0 +1,49 @@
+{
+  "id": "7e91c8a6-e2eb-42a3-9786-22b764b7df64",
+  "testPlanId": "e37a8669-9fba-4005-a6dc-a63f11541a18",
+  "requirementId": "2d9540d6-be02-459d-8e80-2a6e8b6840ff",
+  "suiteName": "Browse the Shure India home page",
+  "case": {
+    "id": "7e91c8a6-e2eb-42a3-9786-22b764b7df64",
+    "title": "Use footer Insights & Events shortcut to open insights",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "1",
+        "action": "openUrl",
+        "targetDescription": "Open Shure India homepage",
+        "value": "https://www.shure.com/en-IN"
+      },
+      {
+        "id": "2",
+        "action": "scrollIntoView",
+        "targetDescription": "Footer Insights & Events button",
+        "screenName": "HomePage",
+        "pageObjectMethod": "scrollInsightsEventsIntoView"
+      },
+      {
+        "id": "3",
+        "action": "tap",
+        "targetDescription": "Open footer Insights & Events",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickInsightsEvents"
+      },
+      {
+        "id": "4",
+        "action": "assertVisible",
+        "targetDescription": "Insights page link section content",
+        "screenName": "AccessoriesPage",
+        "pageObjectMethod": "expectLinkToEnInInsightsVisible"
+      }
+    ],
+    "tags": [
+      "@functional",
+      "@e2e",
+      "@regression"
+    ]
+  }
+}

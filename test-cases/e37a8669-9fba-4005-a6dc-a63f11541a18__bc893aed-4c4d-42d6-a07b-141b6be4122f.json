@@ -1,0 +1,62 @@
+{
+  "id": "bc893aed-4c4d-42d6-a07b-141b6be4122f",
+  "testPlanId": "e37a8669-9fba-4005-a6dc-a63f11541a18",
+  "requirementId": "2d9540d6-be02-459d-8e80-2a6e8b6840ff",
+  "suiteName": "Browse the Shure India home page",
+  "case": {
+    "id": "bc893aed-4c4d-42d6-a07b-141b6be4122f",
+    "title": "Open cookie details and verify informational tabs and policy link",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "1",
+        "action": "openUrl",
+        "targetDescription": "Open Shure India homepage",
+        "value": "https://www.shure.com/en-IN"
+      },
+      {
+        "id": "2",
+        "action": "assertVisible",
+        "targetDescription": "Cookie details button",
+        "screenName": "HomePage",
+        "pageObjectMethod": "expectDetailsVisible"
+      },
+      {
+        "id": "3",
+        "action": "tap",
+        "targetDescription": "Open cookie details",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickDetails"
+      },
+      {
+        "id": "4",
+        "action": "assertVisible",
+        "targetDescription": "Cookie consent tab",
+        "screenName": "HomePage",
+        "pageObjectMethod": "expectConsentVisible"
+      },
+      {
+        "id": "5",
+        "action": "assertVisible",
+        "targetDescription": "Cookie about tab",
+        "screenName": "HomePage",
+        "pageObjectMethod": "expectAboutVisible"
+      },
+      {
+        "id": "6",
+        "action": "assertVisible",
+        "targetDescription": "Cookie privacy policy link",
+        "screenName": "HomePage",
+        "pageObjectMethod": "expectPrivacyPolicyVisible"
+      }
+    ],
+    "tags": [
+      "@functional",
+      "@regression"
+    ]
+  }
+}

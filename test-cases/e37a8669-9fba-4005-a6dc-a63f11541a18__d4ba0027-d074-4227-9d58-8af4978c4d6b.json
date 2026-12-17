@@ -1,0 +1,55 @@
+{
+  "id": "d4ba0027-d074-4227-9d58-8af4978c4d6b",
+  "testPlanId": "e37a8669-9fba-4005-a6dc-a63f11541a18",
+  "requirementId": "2d9540d6-be02-459d-8e80-2a6e8b6840ff",
+  "suiteName": "Browse the Shure India home page",
+  "case": {
+    "id": "d4ba0027-d074-4227-9d58-8af4978c4d6b",
+    "title": "Switch Featured Products carousel to Best Sellers tab",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "1",
+        "action": "openUrl",
+        "targetDescription": "Open Shure India homepage",
+        "value": "https://www.shure.com/en-IN"
+      },
+      {
+        "id": "2",
+        "action": "tap",
+        "targetDescription": "Accept cookies if shown",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickAccept"
+      },
+      {
+        "id": "3",
+        "action": "scrollIntoView",
+        "targetDescription": "Featured Products section",
+        "screenName": "HomePage",
+        "pageObjectMethod": "scrollFeaturedProductsIntoView"
+      },
+      {
+        "id": "4",
+        "action": "tap",
+        "targetDescription": "Select Best Sellers tab",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickBestSellers"
+      },
+      {
+        "id": "5",
+        "action": "assertVisible",
+        "targetDescription": "Featured products area remains populated",
+        "screenName": "HomePage",
+        "pageObjectMethod": "expectIntelliMixBarProKitVisible"
+      }
+    ],
+    "tags": [
+      "@functional",
+      "@regression"
+    ]
+  }
+}

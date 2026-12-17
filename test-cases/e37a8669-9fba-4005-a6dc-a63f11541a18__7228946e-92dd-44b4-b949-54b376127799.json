@@ -1,0 +1,55 @@
+{
+  "id": "7228946e-92dd-44b4-b949-54b376127799",
+  "testPlanId": "e37a8669-9fba-4005-a6dc-a63f11541a18",
+  "requirementId": "2d9540d6-be02-459d-8e80-2a6e8b6840ff",
+  "suiteName": "Browse the Shure India home page",
+  "case": {
+    "id": "7228946e-92dd-44b4-b949-54b376127799",
+    "title": "Switch Featured Products carousel to New Products tab",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "1",
+        "action": "openUrl",
+        "targetDescription": "Open Shure India homepage",
+        "value": "https://www.shure.com/en-IN"
+      },
+      {
+        "id": "2",
+        "action": "tap",
+        "targetDescription": "Accept cookies if shown",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickAccept"
+      },
+      {
+        "id": "3",
+        "action": "scrollIntoView",
+        "targetDescription": "Featured Products section",
+        "screenName": "HomePage",
+        "pageObjectMethod": "scrollFeaturedProductsIntoView"
+      },
+      {
+        "id": "4",
+        "action": "tap",
+        "targetDescription": "Select New Products tab",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickNewProducts"
+      },
+      {
+        "id": "5",
+        "action": "assertVisible",
+        "targetDescription": "A new featured product card is visible",
+        "screenName": "HomePage",
+        "pageObjectMethod": "expectNewMV6Gen2Visible"
+      }
+    ],
+    "tags": [
+      "@functional",
+      "@regression"
+    ]
+  }
+}

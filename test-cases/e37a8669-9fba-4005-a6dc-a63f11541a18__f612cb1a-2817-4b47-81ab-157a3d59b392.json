@@ -1,0 +1,55 @@
+{
+  "id": "f612cb1a-2817-4b47-81ab-157a3d59b392",
+  "testPlanId": "e37a8669-9fba-4005-a6dc-a63f11541a18",
+  "requirementId": "2d9540d6-be02-459d-8e80-2a6e8b6840ff",
+  "suiteName": "Browse the Shure India home page",
+  "case": {
+    "id": "f612cb1a-2817-4b47-81ab-157a3d59b392",
+    "title": "Hero carousel next control can be activated repeatedly without breaking layout",
+    "priority": "P2",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "1",
+        "action": "openUrl",
+        "targetDescription": "Open Shure India homepage",
+        "value": "https://www.shure.com/en-IN"
+      },
+      {
+        "id": "2",
+        "action": "tap",
+        "targetDescription": "Accept cookies if shown",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickAccept"
+      },
+      {
+        "id": "3",
+        "action": "tap",
+        "targetDescription": "Advance hero slide once",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickNextSlide"
+      },
+      {
+        "id": "4",
+        "action": "tap",
+        "targetDescription": "Advance hero slide twice",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickNextSlide"
+      },
+      {
+        "id": "5",
+        "action": "assertVisible",
+        "targetDescription": "Hero navigation remains visible",
+        "screenName": "HomePage",
+        "pageObjectMethod": "expectNextSlideVisible"
+      }
+    ],
+    "tags": [
+      "@edgecase",
+      "@regression"
+    ]
+  }
+}

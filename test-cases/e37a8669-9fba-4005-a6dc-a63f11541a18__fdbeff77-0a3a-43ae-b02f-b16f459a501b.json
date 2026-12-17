@@ -1,0 +1,55 @@
+{
+  "id": "fdbeff77-0a3a-43ae-b02f-b16f459a501b",
+  "testPlanId": "e37a8669-9fba-4005-a6dc-a63f11541a18",
+  "requirementId": "2d9540d6-be02-459d-8e80-2a6e8b6840ff",
+  "suiteName": "Browse the Shure India home page",
+  "case": {
+    "id": "fdbeff77-0a3a-43ae-b02f-b16f459a501b",
+    "title": "Shure Insights section supports Pro Audio filter",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "1",
+        "action": "openUrl",
+        "targetDescription": "Open Shure India homepage",
+        "value": "https://www.shure.com/en-IN"
+      },
+      {
+        "id": "2",
+        "action": "tap",
+        "targetDescription": "Accept cookies if shown",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickAccept"
+      },
+      {
+        "id": "3",
+        "action": "scrollIntoView",
+        "targetDescription": "Shure Insights section",
+        "screenName": "HomePage",
+        "pageObjectMethod": "scrollShureInsightsIntoView"
+      },
+      {
+        "id": "4",
+        "action": "tap",
+        "targetDescription": "Select Pro Audio insights filter",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickProAudio"
+      },
+      {
+        "id": "5",
+        "action": "assertVisible",
+        "targetDescription": "Insights article card remains visible",
+        "screenName": "HomePage",
+        "pageObjectMethod": "expectShureAxientDigitalPsmVisible"
+      }
+    ],
+    "tags": [
+      "@functional",
+      "@regression"
+    ]
+  }
+}

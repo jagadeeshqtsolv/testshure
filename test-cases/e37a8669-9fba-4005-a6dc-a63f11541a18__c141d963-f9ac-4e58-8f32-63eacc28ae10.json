@@ -1,0 +1,62 @@
+{
+  "id": "c141d963-f9ac-4e58-8f32-63eacc28ae10",
+  "testPlanId": "e37a8669-9fba-4005-a6dc-a63f11541a18",
+  "requirementId": "2d9540d6-be02-459d-8e80-2a6e8b6840ff",
+  "suiteName": "Browse the Shure India home page",
+  "case": {
+    "id": "c141d963-f9ac-4e58-8f32-63eacc28ae10",
+    "title": "Featured product card opens linked destination",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "1",
+        "action": "openUrl",
+        "targetDescription": "Open Shure India homepage",
+        "value": "https://www.shure.com/en-IN"
+      },
+      {
+        "id": "2",
+        "action": "tap",
+        "targetDescription": "Accept cookies if shown",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickAccept"
+      },
+      {
+        "id": "3",
+        "action": "scrollIntoView",
+        "targetDescription": "Featured Products section",
+        "screenName": "HomePage",
+        "pageObjectMethod": "scrollFeaturedProductsIntoView"
+      },
+      {
+        "id": "4",
+        "action": "tap",
+        "targetDescription": "Open featured product card",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickIntelliMixBarProKit"
+      },
+      {
+        "id": "5",
+        "action": "wait",
+        "targetDescription": "Wait for product destination",
+        "value": "2000"
+      },
+      {
+        "id": "6",
+        "action": "assertContainsText",
+        "targetDescription": "Current URL",
+        "locatorHint": "document.location.href",
+        "assertion": "/products/"
+      }
+    ],
+    "tags": [
+      "@functional",
+      "@e2e",
+      "@regression"
+    ]
+  }
+}

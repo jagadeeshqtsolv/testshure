@@ -1,0 +1,57 @@
+{
+  "id": "974b46c3-9091-4e39-ba3a-e0e49de876d0",
+  "testPlanId": "e37a8669-9fba-4005-a6dc-a63f11541a18",
+  "requirementId": "2d9540d6-be02-459d-8e80-2a6e8b6840ff",
+  "suiteName": "Browse the Shure India home page",
+  "case": {
+    "id": "974b46c3-9091-4e39-ba3a-e0e49de876d0",
+    "title": "Navigate to Microphones category from homepage category links",
+    "priority": "P0",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "1",
+        "action": "openUrl",
+        "targetDescription": "Open Shure India homepage",
+        "value": "https://www.shure.com/en-IN"
+      },
+      {
+        "id": "2",
+        "action": "tap",
+        "targetDescription": "Accept cookies if shown",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickAccept"
+      },
+      {
+        "id": "3",
+        "action": "scrollIntoView",
+        "targetDescription": "Microphones category link",
+        "screenName": "HomePage",
+        "pageObjectMethod": "scrollLinkToEnInProductsMicrophonesIntoView"
+      },
+      {
+        "id": "4",
+        "action": "tap",
+        "targetDescription": "Open Microphones category",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickLinkToEnInProductsMicrophones"
+      },
+      {
+        "id": "5",
+        "action": "assertVisible",
+        "targetDescription": "Microphones page heading",
+        "screenName": "MicrophonesPage",
+        "pageObjectMethod": "expectMicrophonesVisible"
+      }
+    ],
+    "tags": [
+      "@smoke",
+      "@functional",
+      "@e2e",
+      "@regression"
+    ]
+  }
+}

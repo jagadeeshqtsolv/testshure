@@ -1,6 +1,4 @@
 {
-  "name": "dev",
-  "slug": "dev",
   "baseURL": "https://www.shure.com/en-IN",
   "browser": "chromium",
   "headless": true,

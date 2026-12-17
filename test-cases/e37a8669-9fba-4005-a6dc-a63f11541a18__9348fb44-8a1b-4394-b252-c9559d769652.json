@@ -1,0 +1,62 @@
+{
+  "id": "9348fb44-8a1b-4394-b252-c9559d769652",
+  "testPlanId": "e37a8669-9fba-4005-a6dc-a63f11541a18",
+  "requirementId": "2d9540d6-be02-459d-8e80-2a6e8b6840ff",
+  "suiteName": "Browse the Shure India home page",
+  "case": {
+    "id": "9348fb44-8a1b-4394-b252-c9559d769652",
+    "title": "Use Need Additional Assistance contact CTA from homepage",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "1",
+        "action": "openUrl",
+        "targetDescription": "Open Shure India homepage",
+        "value": "https://www.shure.com/en-IN"
+      },
+      {
+        "id": "2",
+        "action": "tap",
+        "targetDescription": "Accept cookies if shown",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickAccept"
+      },
+      {
+        "id": "3",
+        "action": "scrollIntoView",
+        "targetDescription": "Need Additional Assistance section",
+        "screenName": "HomePage",
+        "pageObjectMethod": "scrollNeedAdditionalAssistanceIntoView"
+      },
+      {
+        "id": "4",
+        "action": "tap",
+        "targetDescription": "Open Contact Us CTA",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickLinkToHttpsServiceShureComSContactUsLanguageEnUsRegionEnUs"
+      },
+      {
+        "id": "5",
+        "action": "wait",
+        "targetDescription": "Wait for contact destination",
+        "value": "2000"
+      },
+      {
+        "id": "6",
+        "action": "assertContainsText",
+        "targetDescription": "Current URL",
+        "locatorHint": "document.location.href",
+        "assertion": "contact"
+      }
+    ],
+    "tags": [
+      "@functional",
+      "@e2e",
+      "@regression"
+    ]
+  }
+}

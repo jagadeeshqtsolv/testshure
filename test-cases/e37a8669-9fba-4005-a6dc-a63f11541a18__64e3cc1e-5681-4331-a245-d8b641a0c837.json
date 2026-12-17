@@ -1,0 +1,56 @@
+{
+  "id": "64e3cc1e-5681-4331-a245-d8b641a0c837",
+  "testPlanId": "e37a8669-9fba-4005-a6dc-a63f11541a18",
+  "requirementId": "2d9540d6-be02-459d-8e80-2a6e8b6840ff",
+  "suiteName": "Browse the Shure India home page",
+  "case": {
+    "id": "64e3cc1e-5681-4331-a245-d8b641a0c837",
+    "title": "Submit search with special characters only",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "1",
+        "action": "openUrl",
+        "targetDescription": "Open Shure India homepage",
+        "value": "https://www.shure.com/en-IN"
+      },
+      {
+        "id": "2",
+        "action": "fill",
+        "targetDescription": "Enter special characters in search",
+        "screenName": "HomePage",
+        "pageObjectMethod": "fillSearch",
+        "value": "!@#$%^&*()"
+      },
+      {
+        "id": "3",
+        "action": "tap",
+        "targetDescription": "Submit special character search",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickSearchIcon"
+      },
+      {
+        "id": "4",
+        "action": "wait",
+        "targetDescription": "Wait for result page or handled state",
+        "value": "2000"
+      },
+      {
+        "id": "5",
+        "action": "assertVisible",
+        "targetDescription": "Application remains usable after special character search",
+        "screenName": "HomePage",
+        "pageObjectMethod": "expectSearchVisible"
+      }
+    ],
+    "tags": [
+      "@negative",
+      "@edgecase",
+      "@regression"
+    ]
+  }
+}

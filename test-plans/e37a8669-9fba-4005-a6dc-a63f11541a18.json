@@ -1,0 +1,2866 @@
+{
+  "id": "e37a8669-9fba-4005-a6dc-a63f11541a18",
+  "requirementId": "2d9540d6-be02-459d-8e80-2a6e8b6840ff",
+  "model": "gpt-5.4",
+  "createdAt": "2026-12-17T11:59:52.291Z",
+  "plan": {
+    "version": 1,
+    "suiteName": "Browse the Shure India home page",
+    "cases": [
+      {
+        "id": "b86a7760-05ea-48fc-a5c0-2ffede73adec",
+        "title": "Load homepage and verify core home controls are visible",
+        "priority": "P0",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "assertVisible",
+            "targetDescription": "Shure logo",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectLogoVisible"
+          },
+          {
+            "id": "3",
+            "action": "assertVisible",
+            "targetDescription": "Cookie banner trigger or banner container",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectCookiebotByUsercentricsVisible"
+          },
+          {
+            "id": "4",
+            "action": "assertVisible",
+            "targetDescription": "Products top navigation",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectProductsVisible"
+          },
+          {
+            "id": "5",
+            "action": "assertVisible",
+            "targetDescription": "Discover top navigation",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectDiscoverVisible"
+          },
+          {
+            "id": "6",
+            "action": "assertVisible",
+            "targetDescription": "Support top navigation",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectSupportVisible"
+          },
+          {
+            "id": "7",
+            "action": "assertVisible",
+            "targetDescription": "Search field",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectSearchVisible"
+          },
+          {
+            "id": "8",
+            "action": "assertVisible",
+            "targetDescription": "Homepage hero content",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectTurnTheTableVisible"
+          },
+          {
+            "id": "9",
+            "action": "assertVisible",
+            "targetDescription": "Featured Products section",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectFeaturedProductsVisible"
+          },
+          {
+            "id": "10",
+            "action": "assertVisible",
+            "targetDescription": "Shure Insights section",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectShureInsightsVisible"
+          }
+        ],
+        "tags": [
+          "@smoke",
+          "@functional",
+          "@regression"
+        ]
+      },
+      {
+        "id": "8fedb10a-cb36-4136-bb2d-02ab052ee183",
+        "title": "Accept cookies and continue browsing homepage",
+        "priority": "P0",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "assertVisible",
+            "targetDescription": "Cookie accept button",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectAcceptVisible"
+          },
+          {
+            "id": "3",
+            "action": "tap",
+            "targetDescription": "Accept cookies",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickAccept"
+          },
+          {
+            "id": "4",
+            "action": "wait",
+            "targetDescription": "Wait for cookie banner to update",
+            "value": "1000"
+          },
+          {
+            "id": "5",
+            "action": "assertVisible",
+            "targetDescription": "Products top navigation remains available",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectProductsVisible"
+          },
+          {
+            "id": "6",
+            "action": "assertVisible",
+            "targetDescription": "Homepage hero content remains available",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectTurnTheTableVisible"
+          }
+        ],
+        "tags": [
+          "@smoke",
+          "@functional",
+          "@e2e",
+          "@regression"
+        ]
+      },
+      {
+        "id": "33eed70b-8b43-4d7f-9a94-38494463ac8a",
+        "title": "Continue without accepting cookies and continue browsing homepage",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "assertVisible",
+            "targetDescription": "Continue without accepting button",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectContinueWithoutAcceptingVisible"
+          },
+          {
+            "id": "3",
+            "action": "tap",
+            "targetDescription": "Continue without accepting cookies",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickContinueWithoutAccepting"
+          },
+          {
+            "id": "4",
+            "action": "wait",
+            "targetDescription": "Wait for cookie banner to update",
+            "value": "1000"
+          },
+          {
+            "id": "5",
+            "action": "assertVisible",
+            "targetDescription": "Search field remains available",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectSearchVisible"
+          },
+          {
+            "id": "6",
+            "action": "assertVisible",
+            "targetDescription": "Featured Products section remains available",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectFeaturedProductsVisible"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@e2e",
+          "@regression"
+        ]
+      },
+      {
+        "id": "bc893aed-4c4d-42d6-a07b-141b6be4122f",
+        "title": "Open cookie details and verify informational tabs and policy link",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "assertVisible",
+            "targetDescription": "Cookie details button",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectDetailsVisible"
+          },
+          {
+            "id": "3",
+            "action": "tap",
+            "targetDescription": "Open cookie details",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickDetails"
+          },
+          {
+            "id": "4",
+            "action": "assertVisible",
+            "targetDescription": "Cookie consent tab",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectConsentVisible"
+          },
+          {
+            "id": "5",
+            "action": "assertVisible",
+            "targetDescription": "Cookie about tab",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectAboutVisible"
+          },
+          {
+            "id": "6",
+            "action": "assertVisible",
+            "targetDescription": "Cookie privacy policy link",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectPrivacyPolicyVisible"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@regression"
+        ]
+      },
+      {
+        "id": "be47f3a3-92a1-4087-ba03-6448e240fc4e",
+        "title": "Open cookie settings from banner",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "assertVisible",
+            "targetDescription": "Cookie settings button",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectCookieSettingsVisible"
+          },
+          {
+            "id": "3",
+            "action": "tap",
+            "targetDescription": "Open cookie settings",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickCookieSettings"
+          },
+          {
+            "id": "4",
+            "action": "assertVisible",
+            "targetDescription": "Cookie dialog title or settings content",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectCybotCookiebotDialogBodyContentTitleVisible"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@regression"
+        ]
+      },
+      {
+        "id": "1fb642ea-1e04-469f-91e2-07772505b65e",
+        "title": "Use top navigation Products to reach Products page",
+        "priority": "P0",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "tap",
+            "targetDescription": "Accept cookies if shown",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickAccept"
+          },
+          {
+            "id": "3",
+            "action": "tap",
+            "targetDescription": "Open Products from top navigation",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickProducts"
+          },
+          {
+            "id": "4",
+            "action": "assertVisible",
+            "targetDescription": "Products page hero heading",
+            "screenName": "ProductsPage",
+            "pageObjectMethod": "expectSuperiorProductsForEveryVisible"
+          }
+        ],
+        "tags": [
+          "@smoke",
+          "@functional",
+          "@e2e",
+          "@regression"
+        ]
+      },
+      {
+        "id": "404fa87f-8bec-4ea7-b5b2-a3c1294a7c77",
+        "title": "Use top navigation Discover to open insights/discover area",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "tap",
+            "targetDescription": "Accept cookies if shown",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickAccept"
+          },
+          {
+            "id": "3",
+            "action": "tap",
+            "targetDescription": "Open Discover from top navigation",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickDiscover"
+          },
+          {
+            "id": "4",
+            "action": "assertVisible",
+            "targetDescription": "Discover/Insights page content",
+            "screenName": "AudioProfessionalsPage",
+            "pageObjectMethod": "expectAmplifyYourImpactWithVisible"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@e2e",
+          "@regression"
+        ]
+      },
+      {
+        "id": "a862b291-5a71-48ae-a5b4-307c91b2ab90",
+        "title": "Use top navigation Support to reach Support page",
+        "priority": "P0",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "tap",
+            "targetDescription": "Accept cookies if shown",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickAccept"
+          },
+          {
+            "id": "3",
+            "action": "tap",
+            "targetDescription": "Open Support from top navigation",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickSupport"
+          },
+          {
+            "id": "4",
+            "action": "assertVisible",
+            "targetDescription": "Support page link content",
+            "screenName": "AccessoriesPage",
+            "pageObjectMethod": "expectLinkToEnInSupportVisible"
+          }
+        ],
+        "tags": [
+          "@smoke",
+          "@functional",
+          "@e2e",
+          "@regression"
+        ]
+      },
+      {
+        "id": "df5afe84-36d0-4435-b3b8-336f3194e1af",
+        "title": "Use header Partner Locator link to reach partner locator",
+        "priority": "P0",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "tap",
+            "targetDescription": "Accept cookies if shown",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickAccept"
+          },
+          {
+            "id": "3",
+            "action": "tap",
+            "targetDescription": "Open Partner Locator from header",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickLinkToEnInPartnerLocator"
+          },
+          {
+            "id": "4",
+            "action": "assertVisible",
+            "targetDescription": "Partner locator search by city/state field",
+            "screenName": "PartnerLocatorPage",
+            "pageObjectMethod": "expectSearchByCityStateVisible"
+          }
+        ],
+        "tags": [
+          "@smoke",
+          "@functional",
+          "@e2e",
+          "@regression"
+        ]
+      },
+      {
+        "id": "5471bd96-01ad-4787-a5ce-a14ffbf3947b",
+        "title": "Use header ShureCloud link to navigate to cloud entry point",
+        "priority": "P0",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "tap",
+            "targetDescription": "Accept cookies if shown",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickAccept"
+          },
+          {
+            "id": "3",
+            "action": "tap",
+            "targetDescription": "Open ShureCloud from header",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickLinkToHttpsCloudShureCom"
+          },
+          {
+            "id": "4",
+            "action": "wait",
+            "targetDescription": "Wait for navigation to cloud site",
+            "value": "2000"
+          },
+          {
+            "id": "5",
+            "action": "assertContainsText",
+            "targetDescription": "Current URL",
+            "locatorHint": "document.location.href",
+            "assertion": "cloud.shure.com"
+          }
+        ],
+        "tags": [
+          "@smoke",
+          "@functional",
+          "@e2e",
+          "@regression"
+        ]
+      },
+      {
+        "id": "5e92dcdf-3968-4914-b53b-32e801f33d79",
+        "title": "Search using a valid product keyword from homepage",
+        "priority": "P0",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "tap",
+            "targetDescription": "Accept cookies if shown",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickAccept"
+          },
+          {
+            "id": "3",
+            "action": "fill",
+            "targetDescription": "Enter valid search keyword",
+            "screenName": "HomePage",
+            "pageObjectMethod": "fillSearch",
+            "value": "SM58"
+          },
+          {
+            "id": "4",
+            "action": "tap",
+            "targetDescription": "Submit search",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickSearchIcon"
+          },
+          {
+            "id": "5",
+            "action": "wait",
+            "targetDescription": "Wait for search results page",
+            "value": "2000"
+          },
+          {
+            "id": "6",
+            "action": "assertContainsText",
+            "targetDescription": "Current URL",
+            "locatorHint": "document.location.href",
+            "assertion": "/search"
+          }
+        ],
+        "tags": [
+          "@smoke",
+          "@functional",
+          "@e2e",
+          "@regression"
+        ]
+      },
+      {
+        "id": "c7e2d723-76fc-42d3-8dfc-3fbf79a5d086",
+        "title": "Search field accepts and retains normal input text",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "fill",
+            "targetDescription": "Enter search text",
+            "screenName": "HomePage",
+            "pageObjectMethod": "fillSearch",
+            "value": "wireless microphone"
+          },
+          {
+            "id": "3",
+            "action": "assertValue",
+            "targetDescription": "Search field value",
+            "locatorHint": "input[type='search'], input[name='search']",
+            "assertion": "wireless microphone"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@regression"
+        ]
+      },
+      {
+        "id": "9a330974-11b5-46f2-a45c-2153e55c87cc",
+        "title": "Clear search field after entering text",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "fill",
+            "targetDescription": "Enter search text",
+            "screenName": "HomePage",
+            "pageObjectMethod": "fillSearch",
+            "value": "MV7"
+          },
+          {
+            "id": "3",
+            "action": "clear",
+            "targetDescription": "Clear search field",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clearSearch"
+          },
+          {
+            "id": "4",
+            "action": "assertValue",
+            "targetDescription": "Search field is empty",
+            "locatorHint": "input[type='search'], input[name='search']"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@edgecase",
+          "@regression"
+        ]
+      },
+      {
+        "id": "1ebcc829-31d6-4389-b362-782ea24b9f41",
+        "title": "Submit empty search from homepage",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "clear",
+            "targetDescription": "Ensure search field is empty",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clearSearch"
+          },
+          {
+            "id": "3",
+            "action": "tap",
+            "targetDescription": "Submit empty search",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickSearchIcon"
+          },
+          {
+            "id": "4",
+            "action": "wait",
+            "targetDescription": "Wait for result or no-op behavior",
+            "value": "1500"
+          },
+          {
+            "id": "5",
+            "action": "assertVisible",
+            "targetDescription": "Homepage search field remains available or search page loads safely",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectSearchVisible"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@edgecase",
+          "@regression"
+        ]
+      },
+      {
+        "id": "469da284-6d8a-46ff-b641-293a413ec41c",
+        "title": "Submit whitespace-only search from homepage",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "fill",
+            "targetDescription": "Enter whitespace only in search",
+            "screenName": "HomePage",
+            "pageObjectMethod": "fillSearch",
+            "value": "   "
+          },
+          {
+            "id": "3",
+            "action": "tap",
+            "targetDescription": "Submit whitespace search",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickSearchIcon"
+          },
+          {
+            "id": "4",
+            "action": "wait",
+            "targetDescription": "Wait for result or no-op behavior",
+            "value": "1500"
+          },
+          {
+            "id": "5",
+            "action": "assertVisible",
+            "targetDescription": "Application remains stable after invalid search input",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectSearchVisible"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@edgecase",
+          "@regression"
+        ]
+      },
+      {
+        "id": "64e3cc1e-5681-4331-a245-d8b641a0c837",
+        "title": "Submit search with special characters only",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "fill",
+            "targetDescription": "Enter special characters in search",
+            "screenName": "HomePage",
+            "pageObjectMethod": "fillSearch",
+            "value": "!@#$%^&*()"
+          },
+          {
+            "id": "3",
+            "action": "tap",
+            "targetDescription": "Submit special character search",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickSearchIcon"
+          },
+          {
+            "id": "4",
+            "action": "wait",
+            "targetDescription": "Wait for result page or handled state",
+            "value": "2000"
+          },
+          {
+            "id": "5",
+            "action": "assertVisible",
+            "targetDescription": "Application remains usable after special character search",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectSearchVisible"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@edgecase",
+          "@regression"
+        ]
+      },
+      {
+        "id": "d6966a33-7848-4efb-b70f-d5f2ad5d067d",
+        "title": "Submit very long search query",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "fill",
+            "targetDescription": "Enter very long search query",
+            "screenName": "HomePage",
+            "pageObjectMethod": "fillSearch",
+            "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "id": "3",
+            "action": "tap",
+            "targetDescription": "Submit long query",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickSearchIcon"
+          },
+          {
+            "id": "4",
+            "action": "wait",
+            "targetDescription": "Wait for handled response",
+            "value": "2000"
+          },
+          {
+            "id": "5",
+            "action": "assertVisible",
+            "targetDescription": "Application remains stable after long search query",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectSearchVisible"
+          }
+        ],
+        "tags": [
+          "@edgecase",
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "4e4971ad-6c1d-42a5-bb05-3b1dec8ce043",
+        "title": "Navigate using first visible hero carousel CTA",
+        "priority": "P0",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "tap",
+            "targetDescription": "Accept cookies if shown",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickAccept"
+          },
+          {
+            "id": "3",
+            "action": "tap",
+            "targetDescription": "Open first hero CTA for MXA320",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickLinkToEnInProductsMicrophonesMxa320"
+          },
+          {
+            "id": "4",
+            "action": "assertVisible",
+            "targetDescription": "Microphones listing page or product destination content",
+            "screenName": "MicrophonesPage",
+            "pageObjectMethod": "expectMicrophonesVisible"
+          }
+        ],
+        "tags": [
+          "@smoke",
+          "@functional",
+          "@e2e",
+          "@regression"
+        ]
+      },
+      {
+        "id": "1c17b8d6-2629-4ead-95f5-08399b63ac85",
+        "title": "Hero carousel next control shows another slide and CTA remains usable",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "tap",
+            "targetDescription": "Accept cookies if shown",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickAccept"
+          },
+          {
+            "id": "3",
+            "action": "tap",
+            "targetDescription": "Go to next hero slide",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickNextSlide"
+          },
+          {
+            "id": "4",
+            "action": "assertVisible",
+            "targetDescription": "Another hero slide headline is visible",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectReadyToGoMeetingVisible"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@regression"
+        ]
+      },
+      {
+        "id": "d0678a8f-75d6-4e1e-bb4f-938673eabb63",
+        "title": "Hero carousel previous control navigates slides",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "tap",
+            "targetDescription": "Accept cookies if shown",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickAccept"
+          },
+          {
+            "id": "3",
+            "action": "tap",
+            "targetDescription": "Go to next hero slide",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickNextSlide"
+          },
+          {
+            "id": "4",
+            "action": "tap",
+            "targetDescription": "Go back to previous hero slide",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickPreviousSlide"
+          },
+          {
+            "id": "5",
+            "action": "assertVisible",
+            "targetDescription": "Initial hero slide headline is visible again",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectTurnTheTableVisible"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@regression"
+        ]
+      },
+      {
+        "id": "95fd37e5-8f06-4aca-a4e3-705dab2b9914",
+        "title": "Pause hero autoplay control is available and clickable",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "tap",
+            "targetDescription": "Accept cookies if shown",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickAccept"
+          },
+          {
+            "id": "3",
+            "action": "assertVisible",
+            "targetDescription": "Pause autoplay control",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectPauseAutoplayVisible"
+          },
+          {
+            "id": "4",
+            "action": "tap",
+            "targetDescription": "Pause hero autoplay",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickPauseAutoplay"
+          },
+          {
+            "id": "5",
+            "action": "assertVisible",
+            "targetDescription": "Pause/play control remains present after interaction",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectPauseAutoplayVisible"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@regression"
+        ]
+      },
+      {
+        "id": "6b7d44e2-2c6a-4660-83c4-76385cf4dfdf",
+        "title": "Navigate to Video Conferencing category from homepage category links",
+        "priority": "P0",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "tap",
+            "targetDescription": "Accept cookies if shown",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickAccept"
+          },
+          {
+            "id": "3",
+            "action": "scrollIntoView",
+            "targetDescription": "Video Conferencing category link",
+            "screenName": "HomePage",
+            "pageObjectMethod": "scrollLinkToEnInProductsVideoConferencingIntoView"
+          },
+          {
+            "id": "4",
+            "action": "tap",
+            "targetDescription": "Open Video Conferencing category",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickLinkToEnInProductsVideoConferencing"
+          },
+          {
+            "id": "5",
+            "action": "assertVisible",
+            "targetDescription": "Video Conferencing page heading",
+            "screenName": "VideoConferencingPage",
+            "pageObjectMethod": "expectVideoConferencingVisible"
+          }
+        ],
+        "tags": [
+          "@smoke",
+          "@functional",
+          "@e2e",
+          "@regression"
+        ]
+      },
+      {
+        "id": "974b46c3-9091-4e39-ba3a-e0e49de876d0",
+        "title": "Navigate to Microphones category from homepage category links",
+        "priority": "P0",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "tap",
+            "targetDescription": "Accept cookies if shown",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickAccept"
+          },
+          {
+            "id": "3",
+            "action": "scrollIntoView",
+            "targetDescription": "Microphones category link",
+            "screenName": "HomePage",
+            "pageObjectMethod": "scrollLinkToEnInProductsMicrophonesIntoView"
+          },
+          {
+            "id": "4",
+            "action": "tap",
+            "targetDescription": "Open Microphones category",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickLinkToEnInProductsMicrophones"
+          },
+          {
+            "id": "5",
+            "action": "assertVisible",
+            "targetDescription": "Microphones page heading",
+            "screenName": "MicrophonesPage",
+            "pageObjectMethod": "expectMicrophonesVisible"
+          }
+        ],
+        "tags": [
+          "@smoke",
+          "@functional",
+          "@e2e",
+          "@regression"
+        ]
+      },
+      {
+        "id": "24c3c34e-1abb-4e79-9b65-5b58cd104141",
+        "title": "Navigate to Wireless Systems category from homepage category links",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "tap",
+            "targetDescription": "Accept cookies if shown",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickAccept"
+          },
+          {
+            "id": "3",
+            "action": "scrollIntoView",
+            "targetDescription": "Wireless Systems category link",
+            "screenName": "HomePage",
+            "pageObjectMethod": "scrollLinkToEnInProductsWirelessSystemsIntoView"
+          },
+          {
+            "id": "4",
+            "action": "tap",
+            "targetDescription": "Open Wireless Systems category",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickLinkToEnInProductsWirelessSystems"
+          },
+          {
+            "id": "5",
+            "action": "assertVisible",
+            "targetDescription": "Wireless Microphone Systems page heading",
+            "screenName": "WirelessMicrophoneSystemsPage",
+            "pageObjectMethod": "expectWirelessMicrophoneSystemsVisible"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@e2e",
+          "@regression"
+        ]
+      },
+      {
+        "id": "012da5c6-108f-427d-9847-d63882c8b703",
+        "title": "Navigate to Earphones category from homepage category links",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "tap",
+            "targetDescription": "Accept cookies if shown",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickAccept"
+          },
+          {
+            "id": "3",
+            "action": "scrollIntoView",
+            "targetDescription": "Earphones category link",
+            "screenName": "HomePage",
+            "pageObjectMethod": "scrollLinkToEnInProductsEarphonesIntoView"
+          },
+          {
+            "id": "4",
+            "action": "tap",
+            "targetDescription": "Open Earphones category",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickLinkToEnInProductsEarphones"
+          },
+          {
+            "id": "5",
+            "action": "assertVisible",
+            "targetDescription": "Earphones page heading",
+            "screenName": "EarphonesPage",
+            "pageObjectMethod": "expectSoundIsolatingEarphonesVisible"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@e2e",
+          "@regression"
+        ]
+      },
+      {
+        "id": "37255f54-f5eb-446b-bbb8-4e51b62cd742",
+        "title": "Navigate to Headphones category from homepage category links",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "tap",
+            "targetDescription": "Accept cookies if shown",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickAccept"
+          },
+          {
+            "id": "3",
+            "action": "scrollIntoView",
+            "targetDescription": "Headphones category link",
+            "screenName": "HomePage",
+            "pageObjectMethod": "scrollLinkToEnInProductsHeadphonesIntoView"
+          },
+          {
+            "id": "4",
+            "action": "tap",
+            "targetDescription": "Open Headphones category",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickLinkToEnInProductsHeadphones"
+          },
+          {
+            "id": "5",
+            "action": "assertContainsText",
+            "targetDescription": "Current URL",
+            "locatorHint": "document.location.href",
+            "assertion": "/headphones"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@e2e",
+          "@regression"
+        ]
+      },
+      {
+        "id": "86e4995f-b507-4640-9372-97a707dff1ea",
+        "title": "Navigate to In-Ear Monitoring category from homepage category links",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "tap",
+            "targetDescription": "Accept cookies if shown",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickAccept"
+          },
+          {
+            "id": "3",
+            "action": "scrollIntoView",
+            "targetDescription": "In-Ear Monitoring category link",
+            "screenName": "HomePage",
+            "pageObjectMethod": "scrollLinkToEnInProductsInEarMonitoringIntoView"
+          },
+          {
+            "id": "4",
+            "action": "tap",
+            "targetDescription": "Open In-Ear Monitoring category",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickLinkToEnInProductsInEarMonitoring"
+          },
+          {
+            "id": "5",
+            "action": "assertVisible",
+            "targetDescription": "In-Ear Monitoring page heading",
+            "screenName": "InEarMonitoringPage",
+            "pageObjectMethod": "expectInEarMonitoringSystemsVisible"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@e2e",
+          "@regression"
+        ]
+      },
+      {
+        "id": "2fced773-f480-4c83-af9f-2a1d8cc815ed",
+        "title": "Navigate to Software category from homepage category links",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "tap",
+            "targetDescription": "Accept cookies if shown",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickAccept"
+          },
+          {
+            "id": "3",
+            "action": "scrollIntoView",
+            "targetDescription": "Software category link",
+            "screenName": "HomePage",
+            "pageObjectMethod": "scrollLinkToEnInProductsSoftwareIntoView"
+          },
+          {
+            "id": "4",
+            "action": "tap",
+            "targetDescription": "Open Software category",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickLinkToEnInProductsSoftware"
+          },
+          {
+            "id": "5",
+            "action": "assertVisible",
+            "targetDescription": "Audio Software page heading",
+            "screenName": "AudioSoftwarePage",
+            "pageObjectMethod": "expectAudioSoftwareVisible"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@e2e",
+          "@regression"
+        ]
+      },
+      {
+        "id": "b5eef1ed-54bd-4504-a767-732e12c14fe8",
+        "title": "Navigate to Mixers category from homepage category links",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "tap",
+            "targetDescription": "Accept cookies if shown",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickAccept"
+          },
+          {
+            "id": "3",
+            "action": "scrollIntoView",
+            "targetDescription": "Mixers category link",
+            "screenName": "HomePage",
+            "pageObjectMethod": "scrollLinkToEnInProductsMixersIntoView"
+          },
+          {
+            "id": "4",
+            "action": "tap",
+            "targetDescription": "Open Mixers category",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickLinkToEnInProductsMixers"
+          },
+          {
+            "id": "5",
+            "action": "assertContainsText",
+            "targetDescription": "Current URL",
+            "locatorHint": "document.location.href",
+            "assertion": "/mixers"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@e2e",
+          "@regression"
+        ]
+      },
+      {
+        "id": "ae5cf4c7-456f-4cfe-88ec-7a7a40d7f1f9",
+        "title": "Navigate to Accessories category from homepage category links",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "tap",
+            "targetDescription": "Accept cookies if shown",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickAccept"
+          },
+          {
+            "id": "3",
+            "action": "scrollIntoView",
+            "targetDescription": "Accessories category link",
+            "screenName": "HomePage",
+            "pageObjectMethod": "scrollLinkToEnInProductsAccessoriesIntoView"
+          },
+          {
+            "id": "4",
+            "action": "tap",
+            "targetDescription": "Open Accessories category",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickLinkToEnInProductsAccessories"
+          },
+          {
+            "id": "5",
+            "action": "assertVisible",
+            "targetDescription": "Accessories page heading",
+            "screenName": "AccessoriesPage",
+            "pageObjectMethod": "expectAccessoriesReplacementPartsVisible"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@e2e",
+          "@regression"
+        ]
+      },
+      {
+        "id": "7228946e-92dd-44b4-b949-54b376127799",
+        "title": "Switch Featured Products carousel to New Products tab",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "tap",
+            "targetDescription": "Accept cookies if shown",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickAccept"
+          },
+          {
+            "id": "3",
+            "action": "scrollIntoView",
+            "targetDescription": "Featured Products section",
+            "screenName": "HomePage",
+            "pageObjectMethod": "scrollFeaturedProductsIntoView"
+          },
+          {
+            "id": "4",
+            "action": "tap",
+            "targetDescription": "Select New Products tab",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickNewProducts"
+          },
+          {
+            "id": "5",
+            "action": "assertVisible",
+            "targetDescription": "A new featured product card is visible",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectNewMV6Gen2Visible"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@regression"
+        ]
+      },
+      {
+        "id": "d4ba0027-d074-4227-9d58-8af4978c4d6b",
+        "title": "Switch Featured Products carousel to Best Sellers tab",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "tap",
+            "targetDescription": "Accept cookies if shown",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickAccept"
+          },
+          {
+            "id": "3",
+            "action": "scrollIntoView",
+            "targetDescription": "Featured Products section",
+            "screenName": "HomePage",
+            "pageObjectMethod": "scrollFeaturedProductsIntoView"
+          },
+          {
+            "id": "4",
+            "action": "tap",
+            "targetDescription": "Select Best Sellers tab",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickBestSellers"
+          },
+          {
+            "id": "5",
+            "action": "assertVisible",
+            "targetDescription": "Featured products area remains populated",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectIntelliMixBarProKitVisible"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@regression"
+        ]
+      },
+      {
+        "id": "fa954da5-a2ab-46a6-8ce2-b9bd4d32dfdd",
+        "title": "Featured Products next slide control works",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "tap",
+            "targetDescription": "Accept cookies if shown",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickAccept"
+          },
+          {
+            "id": "3",
+            "action": "scrollIntoView",
+            "targetDescription": "Featured Products next control",
+            "screenName": "HomePage",
+            "pageObjectMethod": "scrollNextSlideButtonIntoView"
+          },
+          {
+            "id": "4",
+            "action": "tap",
+            "targetDescription": "Go to next featured products slide",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickNextSlideButton"
+          },
+          {
+            "id": "5",
+            "action": "assertVisible",
+            "targetDescription": "Featured products section remains visible after slide change",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectFeaturedProductsVisible"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@regression"
+        ]
+      },
+      {
+        "id": "c141d963-f9ac-4e58-8f32-63eacc28ae10",
+        "title": "Featured product card opens linked destination",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "tap",
+            "targetDescription": "Accept cookies if shown",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickAccept"
+          },
+          {
+            "id": "3",
+            "action": "scrollIntoView",
+            "targetDescription": "Featured Products section",
+            "screenName": "HomePage",
+            "pageObjectMethod": "scrollFeaturedProductsIntoView"
+          },
+          {
+            "id": "4",
+            "action": "tap",
+            "targetDescription": "Open featured product card",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickIntelliMixBarProKit"
+          },
+          {
+            "id": "5",
+            "action": "wait",
+            "targetDescription": "Wait for product destination",
+            "value": "2000"
+          },
+          {
+            "id": "6",
+            "action": "assertContainsText",
+            "targetDescription": "Current URL",
+            "locatorHint": "document.location.href",
+            "assertion": "/products/"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@e2e",
+          "@regression"
+        ]
+      },
+      {
+        "id": "fdbeff77-0a3a-43ae-b02f-b16f459a501b",
+        "title": "Shure Insights section supports Pro Audio filter",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "tap",
+            "targetDescription": "Accept cookies if shown",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickAccept"
+          },
+          {
+            "id": "3",
+            "action": "scrollIntoView",
+            "targetDescription": "Shure Insights section",
+            "screenName": "HomePage",
+            "pageObjectMethod": "scrollShureInsightsIntoView"
+          },
+          {
+            "id": "4",
+            "action": "tap",
+            "targetDescription": "Select Pro Audio insights filter",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickProAudio"
+          },
+          {
+            "id": "5",
+            "action": "assertVisible",
+            "targetDescription": "Insights article card remains visible",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectShureAxientDigitalPsmVisible"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@regression"
+        ]
+      },
+      {
+        "id": "1a8d6815-a6ce-49f2-975c-53fb0ac99b90",
+        "title": "Shure Insights section supports Conferencing/Meetings filter",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "tap",
+            "targetDescription": "Accept cookies if shown",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickAccept"
+          },
+          {
+            "id": "3",
+            "action": "scrollIntoView",
+            "targetDescription": "Shure Insights section",
+            "screenName": "HomePage",
+            "pageObjectMethod": "scrollShureInsightsIntoView"
+          },
+          {
+            "id": "4",
+            "action": "tap",
+            "targetDescription": "Select Conferencing/Meetings filter",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickConferencingMeetings"
+          },
+          {
+            "id": "5",
+            "action": "assertVisible",
+            "targetDescription": "Shure Insights section remains visible after filter change",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectShureInsightsVisible"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@regression"
+        ]
+      },
+      {
+        "id": "07164b20-51ab-4973-9a91-042c5848a6fc",
+        "title": "Shure Insights section supports Content Creators filter",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "tap",
+            "targetDescription": "Accept cookies if shown",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickAccept"
+          },
+          {
+            "id": "3",
+            "action": "scrollIntoView",
+            "targetDescription": "Shure Insights section",
+            "screenName": "HomePage",
+            "pageObjectMethod": "scrollShureInsightsIntoView"
+          },
+          {
+            "id": "4",
+            "action": "tap",
+            "targetDescription": "Select Content Creators filter",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickContentCreators"
+          },
+          {
+            "id": "5",
+            "action": "assertVisible",
+            "targetDescription": "Shure Insights section remains visible after filter change",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectShureInsightsVisible"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@regression"
+        ]
+      },
+      {
+        "id": "053b5238-2075-4065-87d0-482667d6b7cc",
+        "title": "Open a Shure Insights article from homepage",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "tap",
+            "targetDescription": "Accept cookies if shown",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickAccept"
+          },
+          {
+            "id": "3",
+            "action": "scrollIntoView",
+            "targetDescription": "Insights article card",
+            "screenName": "HomePage",
+            "pageObjectMethod": "scrollLinkToEnInInsightsShureAxientDigitalPsmEliminatesWirelessInEarInterferenceForGorillazIntoView"
+          },
+          {
+            "id": "4",
+            "action": "tap",
+            "targetDescription": "Open first visible insights article",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickLinkToEnInInsightsShureAxientDigitalPsmEliminatesWirelessInEarInterferenceForGorillaz"
+          },
+          {
+            "id": "5",
+            "action": "wait",
+            "targetDescription": "Wait for insights article page",
+            "value": "2000"
+          },
+          {
+            "id": "6",
+            "action": "assertContainsText",
+            "targetDescription": "Current URL",
+            "locatorHint": "document.location.href",
+            "assertion": "/insights/"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@e2e",
+          "@regression"
+        ]
+      },
+      {
+        "id": "682f0517-e83e-479d-b749-1384e6ac25b8",
+        "title": "Open a newsroom/promotional article from homepage latest section",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "tap",
+            "targetDescription": "Accept cookies if shown",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickAccept"
+          },
+          {
+            "id": "3",
+            "action": "scrollIntoView",
+            "targetDescription": "Latest newsroom section article",
+            "screenName": "HomePage",
+            "pageObjectMethod": "scrollLinkToEnInNewsroomShureAxientDigitalPsmPowersInEarMonitoringAtTheLatinGrammyAwardsIntoView"
+          },
+          {
+            "id": "4",
+            "action": "tap",
+            "targetDescription": "Open latest newsroom article",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickLinkToEnInNewsroomShureAxientDigitalPsmPowersInEarMonitoringAtTheLatinGrammyAwards"
+          },
+          {
+            "id": "5",
+            "action": "wait",
+            "targetDescription": "Wait for newsroom article page",
+            "value": "2000"
+          },
+          {
+            "id": "6",
+            "action": "assertContainsText",
+            "targetDescription": "Current URL",
+            "locatorHint": "document.location.href",
+            "assertion": "/newsroom/"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@e2e",
+          "@regression"
+        ]
+      },
+      {
+        "id": "9348fb44-8a1b-4394-b252-c9559d769652",
+        "title": "Use Need Additional Assistance contact CTA from homepage",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "tap",
+            "targetDescription": "Accept cookies if shown",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickAccept"
+          },
+          {
+            "id": "3",
+            "action": "scrollIntoView",
+            "targetDescription": "Need Additional Assistance section",
+            "screenName": "HomePage",
+            "pageObjectMethod": "scrollNeedAdditionalAssistanceIntoView"
+          },
+          {
+            "id": "4",
+            "action": "tap",
+            "targetDescription": "Open Contact Us CTA",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickLinkToHttpsServiceShureComSContactUsLanguageEnUsRegionEnUs"
+          },
+          {
+            "id": "5",
+            "action": "wait",
+            "targetDescription": "Wait for contact destination",
+            "value": "2000"
+          },
+          {
+            "id": "6",
+            "action": "assertContainsText",
+            "targetDescription": "Current URL",
+            "locatorHint": "document.location.href",
+            "assertion": "contact"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@e2e",
+          "@regression"
+        ]
+      },
+      {
+        "id": "b74b74d8-258d-4566-b9bc-22f80c45eacf",
+        "title": "Use Support CTA from homepage assistance section",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "tap",
+            "targetDescription": "Accept cookies if shown",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickAccept"
+          },
+          {
+            "id": "3",
+            "action": "scrollIntoView",
+            "targetDescription": "Support CTA section",
+            "screenName": "HomePage",
+            "pageObjectMethod": "scrollLinkToEnInSupportIntoView"
+          },
+          {
+            "id": "4",
+            "action": "tap",
+            "targetDescription": "Open Support CTA",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickLinkToEnInSupport"
+          },
+          {
+            "id": "5",
+            "action": "assertVisible",
+            "targetDescription": "Support page destination content",
+            "screenName": "AccessoriesPage",
+            "pageObjectMethod": "expectLinkToEnInSupportVisible"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@e2e",
+          "@regression"
+        ]
+      },
+      {
+        "id": "2afd23d7-e6c6-4470-98ee-aca29b9e33dc",
+        "title": "Use shipping CTA from homepage buy section",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "tap",
+            "targetDescription": "Accept cookies if shown",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickAccept"
+          },
+          {
+            "id": "3",
+            "action": "scrollIntoView",
+            "targetDescription": "Free Shipping CTA",
+            "screenName": "HomePage",
+            "pageObjectMethod": "scrollLinkToHttpsStoreShureComInfoShippingIntoView"
+          },
+          {
+            "id": "4",
+            "action": "tap",
+            "targetDescription": "Open shipping information CTA",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickLinkToHttpsStoreShureComInfoShipping"
+          },
+          {
+            "id": "5",
+            "action": "wait",
+            "targetDescription": "Wait for shipping page",
+            "value": "2000"
+          },
+          {
+            "id": "6",
+            "action": "assertContainsText",
+            "targetDescription": "Current URL",
+            "locatorHint": "document.location.href",
+            "assertion": "shipping"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@e2e",
+          "@regression"
+        ]
+      },
+      {
+        "id": "23f1d4e3-bf15-4bf3-aeb2-4d80f7b13efa",
+        "title": "Use returns CTA from homepage buy section",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "tap",
+            "targetDescription": "Accept cookies if shown",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickAccept"
+          },
+          {
+            "id": "3",
+            "action": "scrollIntoView",
+            "targetDescription": "Return policy CTA",
+            "screenName": "HomePage",
+            "pageObjectMethod": "scrollLinkToHttpsStoreShureComInfoReturnsIntoView"
+          },
+          {
+            "id": "4",
+            "action": "tap",
+            "targetDescription": "Open return policy CTA",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickLinkToHttpsStoreShureComInfoReturns"
+          },
+          {
+            "id": "5",
+            "action": "wait",
+            "targetDescription": "Wait for returns page",
+            "value": "2000"
+          },
+          {
+            "id": "6",
+            "action": "assertContainsText",
+            "targetDescription": "Current URL",
+            "locatorHint": "document.location.href",
+            "assertion": "returns"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@e2e",
+          "@regression"
+        ]
+      },
+      {
+        "id": "825a4403-72a8-4a12-96d7-1128f250b6fa",
+        "title": "Open footer newsletter link from homepage",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "scrollIntoView",
+            "targetDescription": "Newsletter link in footer",
+            "screenName": "HomePage",
+            "pageObjectMethod": "scrollLinkToEnInNewsletterIntoView"
+          },
+          {
+            "id": "3",
+            "action": "tap",
+            "targetDescription": "Open newsletter link",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickLinkToEnInNewsletter"
+          },
+          {
+            "id": "4",
+            "action": "wait",
+            "targetDescription": "Wait for newsletter destination",
+            "value": "2000"
+          },
+          {
+            "id": "5",
+            "action": "assertContainsText",
+            "targetDescription": "Current URL",
+            "locatorHint": "document.location.href",
+            "assertion": "newsletter"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@e2e",
+          "@regression"
+        ]
+      },
+      {
+        "id": "d9e31e3e-4f9a-45df-967a-afcce7be4237",
+        "title": "Use footer products shortcut to open products landing page",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "scrollIntoView",
+            "targetDescription": "Footer products button",
+            "screenName": "HomePage",
+            "pageObjectMethod": "scrollProductsButtonIntoView"
+          },
+          {
+            "id": "3",
+            "action": "tap",
+            "targetDescription": "Open footer Products button",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickProductsButton"
+          },
+          {
+            "id": "4",
+            "action": "assertVisible",
+            "targetDescription": "Products page heading",
+            "screenName": "ProductsPage",
+            "pageObjectMethod": "expectSuperiorProductsForEveryVisible"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@e2e",
+          "@regression"
+        ]
+      },
+      {
+        "id": "c2bcaf07-e31d-48e8-8f92-e0b449c77c49",
+        "title": "Use footer About Shure shortcut to open About Us",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "scrollIntoView",
+            "targetDescription": "Footer About Shure button",
+            "screenName": "HomePage",
+            "pageObjectMethod": "scrollAboutShureIntoView"
+          },
+          {
+            "id": "3",
+            "action": "tap",
+            "targetDescription": "Open footer About Shure",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickAboutShure"
+          },
+          {
+            "id": "4",
+            "action": "assertVisible",
+            "targetDescription": "About Us footer link section content",
+            "screenName": "AccessoriesPage",
+            "pageObjectMethod": "expectLinkToEnInAboutUsVisible"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@e2e",
+          "@regression"
+        ]
+      },
+      {
+        "id": "7e91c8a6-e2eb-42a3-9786-22b764b7df64",
+        "title": "Use footer Insights & Events shortcut to open insights",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "scrollIntoView",
+            "targetDescription": "Footer Insights & Events button",
+            "screenName": "HomePage",
+            "pageObjectMethod": "scrollInsightsEventsIntoView"
+          },
+          {
+            "id": "3",
+            "action": "tap",
+            "targetDescription": "Open footer Insights & Events",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickInsightsEvents"
+          },
+          {
+            "id": "4",
+            "action": "assertVisible",
+            "targetDescription": "Insights page link section content",
+            "screenName": "AccessoriesPage",
+            "pageObjectMethod": "expectLinkToEnInInsightsVisible"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@e2e",
+          "@regression"
+        ]
+      },
+      {
+        "id": "0b4486b6-6dc4-4806-9602-a974477faaee",
+        "title": "Use footer Support shortcut to open support links",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "scrollIntoView",
+            "targetDescription": "Footer Support button",
+            "screenName": "HomePage",
+            "pageObjectMethod": "scrollSupportButtonIntoView"
+          },
+          {
+            "id": "3",
+            "action": "tap",
+            "targetDescription": "Open footer Support",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickSupportButton"
+          },
+          {
+            "id": "4",
+            "action": "assertVisible",
+            "targetDescription": "Support links section content",
+            "screenName": "AccessoriesPage",
+            "pageObjectMethod": "expectLinkToEnInSupportVisible"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@e2e",
+          "@regression"
+        ]
+      },
+      {
+        "id": "e9983570-820a-4c1e-84f8-5ca346b56239",
+        "title": "Homepage logo returns user to homepage when activated",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open products landing page directly",
+            "value": "https://www.shure.com/en-IN/products"
+          },
+          {
+            "id": "2",
+            "action": "tap",
+            "targetDescription": "Click site logo",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickLogo"
+          },
+          {
+            "id": "3",
+            "action": "assertVisible",
+            "targetDescription": "Homepage hero is visible after returning home",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectTurnTheTableVisible"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@e2e",
+          "@regression"
+        ]
+      },
+      {
+        "id": "54b3925f-e101-420d-9956-92f98c58fd7b",
+        "title": "Skip to Content link is visible and usable",
+        "priority": "P2",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "assertVisible",
+            "targetDescription": "Skip to Content link",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectSkipToContentVisible"
+          },
+          {
+            "id": "3",
+            "action": "tap",
+            "targetDescription": "Use Skip to Content link",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickSkipToContent"
+          },
+          {
+            "id": "4",
+            "action": "assertVisible",
+            "targetDescription": "Main homepage content remains visible after skip action",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectTurnTheTableVisible"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@accessibility",
+          "@regression"
+        ]
+      },
+      {
+        "id": "0c786881-de67-47d6-afb6-2a7d76fd5e13",
+        "title": "Open Privacy Policy from cookie banner",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "tap",
+            "targetDescription": "Open Privacy Policy from cookie banner",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickPrivacyPolicy"
+          },
+          {
+            "id": "3",
+            "action": "wait",
+            "targetDescription": "Wait for privacy policy navigation",
+            "value": "2000"
+          },
+          {
+            "id": "4",
+            "action": "assertContainsText",
+            "targetDescription": "Current URL",
+            "locatorHint": "document.location.href",
+            "assertion": "privacy"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@e2e",
+          "@regression"
+        ]
+      },
+      {
+        "id": "e0e132cf-5db3-452a-9c79-5f2493e545a8",
+        "title": "Search with mixed case product keyword",
+        "priority": "P2",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "fill",
+            "targetDescription": "Enter mixed case search term",
+            "screenName": "HomePage",
+            "pageObjectMethod": "fillSearch",
+            "value": "mV7"
+          },
+          {
+            "id": "3",
+            "action": "tap",
+            "targetDescription": "Submit search",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickSearchIcon"
+          },
+          {
+            "id": "4",
+            "action": "wait",
+            "targetDescription": "Wait for results",
+            "value": "2000"
+          },
+          {
+            "id": "5",
+            "action": "assertContainsText",
+            "targetDescription": "Current URL",
+            "locatorHint": "document.location.href",
+            "assertion": "/search"
+          }
+        ],
+        "tags": [
+          "@edgecase",
+          "@functional",
+          "@regression"
+        ]
+      },
+      {
+        "id": "c71d5e33-18c5-417d-be5d-9c9cd380295e",
+        "title": "Search with leading and trailing spaces around valid keyword",
+        "priority": "P2",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "fill",
+            "targetDescription": "Enter keyword with surrounding spaces",
+            "screenName": "HomePage",
+            "pageObjectMethod": "fillSearch",
+            "value": "  SM58  "
+          },
+          {
+            "id": "3",
+            "action": "tap",
+            "targetDescription": "Submit search",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickSearchIcon"
+          },
+          {
+            "id": "4",
+            "action": "wait",
+            "targetDescription": "Wait for results",
+            "value": "2000"
+          },
+          {
+            "id": "5",
+            "action": "assertContainsText",
+            "targetDescription": "Current URL",
+            "locatorHint": "document.location.href",
+            "assertion": "/search"
+          }
+        ],
+        "tags": [
+          "@edgecase",
+          "@functional",
+          "@regression"
+        ]
+      },
+      {
+        "id": "15b68a6c-df21-48ce-a373-e4df413e674b",
+        "title": "Homepage remains stable when cookie accept is clicked more than once rapidly",
+        "priority": "P2",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "doubleTap",
+            "targetDescription": "Double click Accept on cookie banner",
+            "screenName": "HomePage",
+            "pageObjectMethod": "doubleClickAccept"
+          },
+          {
+            "id": "3",
+            "action": "wait",
+            "targetDescription": "Wait for page to settle",
+            "value": "1000"
+          },
+          {
+            "id": "4",
+            "action": "assertVisible",
+            "targetDescription": "Homepage remains usable",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectProductsVisible"
+          }
+        ],
+        "tags": [
+          "@edgecase",
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "c1a2f01e-6b83-44b0-a4d0-a4be169b2f51",
+        "title": "Homepage remains stable when cookie continue without accepting is clicked more than once rapidly",
+        "priority": "P2",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "doubleTap",
+            "targetDescription": "Double click Continue without accepting",
+            "screenName": "HomePage",
+            "pageObjectMethod": "doubleClickContinueWithoutAccepting"
+          },
+          {
+            "id": "3",
+            "action": "wait",
+            "targetDescription": "Wait for page to settle",
+            "value": "1000"
+          },
+          {
+            "id": "4",
+            "action": "assertVisible",
+            "targetDescription": "Homepage remains usable",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectSearchVisible"
+          }
+        ],
+        "tags": [
+          "@edgecase",
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "f612cb1a-2817-4b47-81ab-157a3d59b392",
+        "title": "Hero carousel next control can be activated repeatedly without breaking layout",
+        "priority": "P2",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "tap",
+            "targetDescription": "Accept cookies if shown",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickAccept"
+          },
+          {
+            "id": "3",
+            "action": "tap",
+            "targetDescription": "Advance hero slide once",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickNextSlide"
+          },
+          {
+            "id": "4",
+            "action": "tap",
+            "targetDescription": "Advance hero slide twice",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickNextSlide"
+          },
+          {
+            "id": "5",
+            "action": "assertVisible",
+            "targetDescription": "Hero navigation remains visible",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectNextSlideVisible"
+          }
+        ],
+        "tags": [
+          "@edgecase",
+          "@regression"
+        ]
+      },
+      {
+        "id": "46d8d6d0-7134-4d5b-8ebc-3bc16e1806c0",
+        "title": "Featured products carousel previous/next controls are usable",
+        "priority": "P2",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "tap",
+            "targetDescription": "Accept cookies if shown",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickAccept"
+          },
+          {
+            "id": "3",
+            "action": "scrollIntoView",
+            "targetDescription": "Featured products carousel controls",
+            "screenName": "HomePage",
+            "pageObjectMethod": "scrollNextSlideButtonIntoView"
+          },
+          {
+            "id": "4",
+            "action": "tap",
+            "targetDescription": "Go to next featured products slide",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickNextSlideButton"
+          },
+          {
+            "id": "5",
+            "action": "tap",
+            "targetDescription": "Go to previous featured products slide",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickPreviousSlideButton"
+          },
+          {
+            "id": "6",
+            "action": "assertVisible",
+            "targetDescription": "Featured Products section still visible",
+            "screenName": "HomePage",
+            "pageObjectMethod": "expectFeaturedProductsVisible"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@regression"
+        ]
+      },
+      {
+        "id": "13ccb230-dc65-42c7-aa54-47bb17810374",
+        "title": "Open another hero promotional CTA to linked product content",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "1",
+            "action": "openUrl",
+            "targetDescription": "Open Shure India homepage",
+            "value": "https://www.shure.com/en-IN"
+          },
+          {
+            "id": "2",
+            "action": "tap",
+            "targetDescription": "Accept cookies if shown",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickAccept"
+          },
+          {
+            "id": "3",
+            "action": "tap",
+            "targetDescription": "Advance hero until IMX Room Kits CTA is visible",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickNextSlide"
+          },
+          {
+            "id": "4",
+            "action": "tap",
+            "targetDescription": "Open IMX Room Kits CTA",
+            "screenName": "HomePage",
+            "pageObjectMethod": "clickLinkToEnInProductsVideoConferencingImxrk"
+          },
+          {
+            "id": "5",
+            "action": "assertVisible",
+            "targetDescription": "Video Conferencing page heading or product destination",
+            "screenName": "VideoConferencingPage",
+            "pageObjectMethod": "expectVideoConferencingVisible"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@e2e",
+          "@regression"
+        ]
+      }
+    ]
+  }
+}

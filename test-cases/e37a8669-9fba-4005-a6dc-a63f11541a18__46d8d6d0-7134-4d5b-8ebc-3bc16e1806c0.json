@@ -1,0 +1,62 @@
+{
+  "id": "46d8d6d0-7134-4d5b-8ebc-3bc16e1806c0",
+  "testPlanId": "e37a8669-9fba-4005-a6dc-a63f11541a18",
+  "requirementId": "2d9540d6-be02-459d-8e80-2a6e8b6840ff",
+  "suiteName": "Browse the Shure India home page",
+  "case": {
+    "id": "46d8d6d0-7134-4d5b-8ebc-3bc16e1806c0",
+    "title": "Featured products carousel previous/next controls are usable",
+    "priority": "P2",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "1",
+        "action": "openUrl",
+        "targetDescription": "Open Shure India homepage",
+        "value": "https://www.shure.com/en-IN"
+      },
+      {
+        "id": "2",
+        "action": "tap",
+        "targetDescription": "Accept cookies if shown",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickAccept"
+      },
+      {
+        "id": "3",
+        "action": "scrollIntoView",
+        "targetDescription": "Featured products carousel controls",
+        "screenName": "HomePage",
+        "pageObjectMethod": "scrollNextSlideButtonIntoView"
+      },
+      {
+        "id": "4",
+        "action": "tap",
+        "targetDescription": "Go to next featured products slide",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickNextSlideButton"
+      },
+      {
+        "id": "5",
+        "action": "tap",
+        "targetDescription": "Go to previous featured products slide",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickPreviousSlideButton"
+      },
+      {
+        "id": "6",
+        "action": "assertVisible",
+        "targetDescription": "Featured Products section still visible",
+        "screenName": "HomePage",
+        "pageObjectMethod": "expectFeaturedProductsVisible"
+      }
+    ],
+    "tags": [
+      "@functional",
+      "@regression"
+    ]
+  }
+}

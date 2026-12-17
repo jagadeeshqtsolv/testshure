@@ -1,0 +1,62 @@
+{
+  "id": "053b5238-2075-4065-87d0-482667d6b7cc",
+  "testPlanId": "e37a8669-9fba-4005-a6dc-a63f11541a18",
+  "requirementId": "2d9540d6-be02-459d-8e80-2a6e8b6840ff",
+  "suiteName": "Browse the Shure India home page",
+  "case": {
+    "id": "053b5238-2075-4065-87d0-482667d6b7cc",
+    "title": "Open a Shure Insights article from homepage",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "1",
+        "action": "openUrl",
+        "targetDescription": "Open Shure India homepage",
+        "value": "https://www.shure.com/en-IN"
+      },
+      {
+        "id": "2",
+        "action": "tap",
+        "targetDescription": "Accept cookies if shown",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickAccept"
+      },
+      {
+        "id": "3",
+        "action": "scrollIntoView",
+        "targetDescription": "Insights article card",
+        "screenName": "HomePage",
+        "pageObjectMethod": "scrollLinkToEnInInsightsShureAxientDigitalPsmEliminatesWirelessInEarInterferenceForGorillazIntoView"
+      },
+      {
+        "id": "4",
+        "action": "tap",
+        "targetDescription": "Open first visible insights article",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickLinkToEnInInsightsShureAxientDigitalPsmEliminatesWirelessInEarInterferenceForGorillaz"
+      },
+      {
+        "id": "5",
+        "action": "wait",
+        "targetDescription": "Wait for insights article page",
+        "value": "2000"
+      },
+      {
+        "id": "6",
+        "action": "assertContainsText",
+        "targetDescription": "Current URL",
+        "locatorHint": "document.location.href",
+        "assertion": "/insights/"
+      }
+    ],
+    "tags": [
+      "@functional",
+      "@e2e",
+      "@regression"
+    ]
+  }
+}

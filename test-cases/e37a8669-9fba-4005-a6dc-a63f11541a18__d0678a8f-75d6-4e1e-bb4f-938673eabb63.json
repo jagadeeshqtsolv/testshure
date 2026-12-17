@@ -1,0 +1,55 @@
+{
+  "id": "d0678a8f-75d6-4e1e-bb4f-938673eabb63",
+  "testPlanId": "e37a8669-9fba-4005-a6dc-a63f11541a18",
+  "requirementId": "2d9540d6-be02-459d-8e80-2a6e8b6840ff",
+  "suiteName": "Browse the Shure India home page",
+  "case": {
+    "id": "d0678a8f-75d6-4e1e-bb4f-938673eabb63",
+    "title": "Hero carousel previous control navigates slides",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "1",
+        "action": "openUrl",
+        "targetDescription": "Open Shure India homepage",
+        "value": "https://www.shure.com/en-IN"
+      },
+      {
+        "id": "2",
+        "action": "tap",
+        "targetDescription": "Accept cookies if shown",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickAccept"
+      },
+      {
+        "id": "3",
+        "action": "tap",
+        "targetDescription": "Go to next hero slide",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickNextSlide"
+      },
+      {
+        "id": "4",
+        "action": "tap",
+        "targetDescription": "Go back to previous hero slide",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickPreviousSlide"
+      },
+      {
+        "id": "5",
+        "action": "assertVisible",
+        "targetDescription": "Initial hero slide headline is visible again",
+        "screenName": "HomePage",
+        "pageObjectMethod": "expectTurnTheTableVisible"
+      }
+    ],
+    "tags": [
+      "@functional",
+      "@regression"
+    ]
+  }
+}

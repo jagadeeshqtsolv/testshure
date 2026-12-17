@@ -1,0 +1,50 @@
+{
+  "id": "a862b291-5a71-48ae-a5b4-307c91b2ab90",
+  "testPlanId": "e37a8669-9fba-4005-a6dc-a63f11541a18",
+  "requirementId": "2d9540d6-be02-459d-8e80-2a6e8b6840ff",
+  "suiteName": "Browse the Shure India home page",
+  "case": {
+    "id": "a862b291-5a71-48ae-a5b4-307c91b2ab90",
+    "title": "Use top navigation Support to reach Support page",
+    "priority": "P0",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "1",
+        "action": "openUrl",
+        "targetDescription": "Open Shure India homepage",
+        "value": "https://www.shure.com/en-IN"
+      },
+      {
+        "id": "2",
+        "action": "tap",
+        "targetDescription": "Accept cookies if shown",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickAccept"
+      },
+      {
+        "id": "3",
+        "action": "tap",
+        "targetDescription": "Open Support from top navigation",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickSupport"
+      },
+      {
+        "id": "4",
+        "action": "assertVisible",
+        "targetDescription": "Support page link content",
+        "screenName": "AccessoriesPage",
+        "pageObjectMethod": "expectLinkToEnInSupportVisible"
+      }
+    ],
+    "tags": [
+      "@smoke",
+      "@functional",
+      "@e2e",
+      "@regression"
+    ]
+  }
+}

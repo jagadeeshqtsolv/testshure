@@ -1,0 +1,50 @@
+{
+  "id": "4e4971ad-6c1d-42a5-bb05-3b1dec8ce043",
+  "testPlanId": "e37a8669-9fba-4005-a6dc-a63f11541a18",
+  "requirementId": "2d9540d6-be02-459d-8e80-2a6e8b6840ff",
+  "suiteName": "Browse the Shure India home page",
+  "case": {
+    "id": "4e4971ad-6c1d-42a5-bb05-3b1dec8ce043",
+    "title": "Navigate using first visible hero carousel CTA",
+    "priority": "P0",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "1",
+        "action": "openUrl",
+        "targetDescription": "Open Shure India homepage",
+        "value": "https://www.shure.com/en-IN"
+      },
+      {
+        "id": "2",
+        "action": "tap",
+        "targetDescription": "Accept cookies if shown",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickAccept"
+      },
+      {
+        "id": "3",
+        "action": "tap",
+        "targetDescription": "Open first hero CTA for MXA320",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickLinkToEnInProductsMicrophonesMxa320"
+      },
+      {
+        "id": "4",
+        "action": "assertVisible",
+        "targetDescription": "Microphones listing page or product destination content",
+        "screenName": "MicrophonesPage",
+        "pageObjectMethod": "expectMicrophonesVisible"
+      }
+    ],
+    "tags": [
+      "@smoke",
+      "@functional",
+      "@e2e",
+      "@regression"
+    ]
+  }
+}
