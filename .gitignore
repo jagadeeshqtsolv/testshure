@@ -25,3 +25,4 @@ logs/login-failed-*.png
 
 # Recorder artifacts
 .dom-captures/
+.git-users/
