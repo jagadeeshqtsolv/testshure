@@ -73,18 +73,25 @@ jobs:
           npm config set "//artifact-keeper.qtsolvdev.com/npm/qa-automation-libraries/:_authToken" "$AUTONIX_REGISTRY_TOKEN"
 
       - name: Install dependencies
-        run: if [ -f package-lock.json ]; then npm ci; else npm install; fi
+        shell: bash
+        run: |
+          mkdir -p logs
+          set -o pipefail
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi 2>&1 | tee logs/install.log
+          touch logs/.install-ok
 
       - name: Install Playwright browser
         env:
           BROWSER: ${{ inputs.browser }}
           ENVIRONMENT: ${{ inputs.environment }}
         run: |
+          touch logs/.browsers-started
           BROWSER_TO_INSTALL="${BROWSER:-}"
           if [ -z "$BROWSER_TO_INSTALL" ]; then
             BROWSER_TO_INSTALL=$(node -e "try{console.log(require('./environments/${ENVIRONMENT:-qa}.json').browser||'chromium')}catch(e){console.log('chromium')}" 2>/dev/null || echo chromium)
           fi
           npx playwright install --with-deps "$BROWSER_TO_INSTALL"
+          touch logs/.browsers-ok
 
       - name: Run tests
         env:
@@ -131,13 +138,15 @@ jobs:
           if [ -f logs/playwright-report.json ]; then
             FILE_SIZE=$(wc -c < logs/playwright-report.json)
             if [ "$FILE_SIZE" -le 5242880 ]; then
-              RESULTS=$(base64 -w 0 logs/playwright-report.json 2>/dev/null || base64 logs/playwright-report.json | tr -d '\n')
-              BODY="{\"results\":\"${RESULTS}\"}"
+              # The body goes through a file: on the command line, a report over ~96 KB passed Linux's
+              # 128 KB limit for one argument, curl never ran, and the run showed no per-test results.
+              BODY_FILE="$RUNNER_TEMP/autonix-results-body.json"
+              { printf '{"results":"'; base64 -w 0 < logs/playwright-report.json 2>/dev/null || base64 < logs/playwright-report.json | tr -d '\n'; printf '"}'; } > "$BODY_FILE"
               for attempt in 1 2 3; do
                 HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" -X POST "${{ inputs.callback_url }}&type=results" \
                   -H "Content-Type: application/json" \
-                  --max-time 30 \
-                  -d "$BODY")
+                  --max-time 60 \
+                  --data-binary @"$BODY_FILE")
                 echo "Results upload attempt $attempt — HTTP $HTTP_CODE"
                 if [ "$HTTP_CODE" -ge 200 ] && [ "$HTTP_CODE" -lt 300 ]; then
                   break
@@ -157,6 +166,23 @@ jobs:
           OUTPUT_SUMMARY=""
           if [ -f logs/test-output.log ]; then
             OUTPUT_SUMMARY=$(grep -E '^[[:space:]]*[0-9]+ (passed|failed|flaky|skipped|did not run)' logs/test-output.log | sed -e 's/^[[:space:]]*//' | tr '\n' ',' | sed -e 's/,$//' -e 's/,/, /g')
+          fi
+          DIAG=""
+          if [ -f logs/install.log ] && grep -qE 'E401|Unable to authenticate' logs/install.log; then
+            DIAG="Stopped at Install dependencies: npm could not log in to the AutonixQ registry (E401), so no tests ran. [autonix:registry_auth]"
+          elif [ -f logs/install.log ] && grep -q 'E404' logs/install.log && grep -q '@autonix' logs/install.log; then
+            DIAG="Stopped at Install dependencies: an @autonix package was not found in the AutonixQ registry (E404), so no tests ran. [autonix:registry_package]"
+          elif [ ! -f logs/.install-ok ]; then
+            DIAG="Stopped at Install dependencies: npm install failed, so no tests ran. [autonix:install_failed]"
+          elif [ -f logs/.browsers-started ] && [ ! -f logs/.browsers-ok ]; then
+            DIAG="Stopped at Install Playwright browser, so no tests ran. [autonix:browsers_failed]"
+          elif grep -qs 'AUTONIX_SECRETS_KEY is not set' logs/test-output.log; then
+            DIAG="App login: the AUTONIX_SECRETS_KEY secret is missing in CI, so saved logins could not be read. [autonix:secrets_key_missing]"
+          elif grep -qs 'login.secrets.json could not be decrypted' logs/test-output.log; then
+            DIAG="App login: the AUTONIX_SECRETS_KEY secret in CI does not match this project. [autonix:secrets_key_wrong]"
+          fi
+          if [ -n "$DIAG" ]; then
+            if [ -n "$OUTPUT_SUMMARY" ]; then OUTPUT_SUMMARY="$OUTPUT_SUMMARY. $DIAG"; else OUTPUT_SUMMARY="$DIAG"; fi
           fi
           PAYLOAD="{\"status\":\"${STATUS}\",\"run_id\":\"${{ inputs.run_id }}\",\"pipelineUrl\":\"${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\",\"output\":\"${OUTPUT_SUMMARY}\"}"
           for attempt in 1 2 3 4 5; do
