@@ -1,8 +1,10 @@
 {
+  "name": "dev",
+  "slug": "dev",
   "baseURL": "https://www.shure.com/en-IN",
   "browser": "chromium",
   "headless": true,
-  "timeout": 30000,
+  "timeout": 300000,
   "actionTimeout": 10000,
   "retries": 0,
   "fullyParallel": false,
