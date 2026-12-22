@@ -49,6 +49,10 @@ on:
         description: "Browser/project to run (chromium, firefox, webkit)"
         required: false
         default: ""
+      accessibility:
+        description: "Accessibility standard to check (wcag22aa, wcag21aa) or off"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -106,6 +110,7 @@ jobs:
           RETRIES="${{ inputs.retries }}"
           FULLY_PARALLEL="${{ inputs.fully_parallel }}"
           BROWSER="${{ inputs.browser }}"
+          ACCESSIBILITY="${{ inputs.accessibility }}"
           set -o pipefail
           mkdir -p logs
           EXTRA_ARGS=""
@@ -113,6 +118,13 @@ jobs:
           [ -n "$RETRIES" ] && EXTRA_ARGS="$EXTRA_ARGS --retries=$RETRIES"
           [ "$FULLY_PARALLEL" = "true" ] && EXTRA_ARGS="$EXTRA_ARGS --fully-parallel"
           export AUTOM_BROWSER="$BROWSER"
+          if [ -n "$ACCESSIBILITY" ]; then
+            export AUTONIX_A11Y="$ACCESSIBILITY"
+            if [ "$ACCESSIBILITY" != "off" ] && [ ! -f node_modules/@automation-ai/web-support/vendor/axe-core/axe.min.js ]; then
+              echo "[autonix] Updating @autonix/web-support for accessibility checks"
+              npm install --no-save "@automation-ai/web-support@npm:@autonix/web-support@latest" >/dev/null 2>&1 || echo "[autonix] Couldn't update @autonix/web-support; accessibility checks may be skipped"
+            fi
+          fi
           if [ -n "$GREP_PATTERN" ]; then
             npx playwright test $SPEC_PATHS_ARG --grep "$GREP_PATTERN" $EXTRA_ARGS 2>&1 | tee logs/test-output.log
           else

@@ -1,4 +1,4 @@
-import { test as base, expect } from "@playwright/test";
+import { test as base, expect } from "@automation-ai/web-support/fixtures";
 import { AccessoriesPage } from "../pageobjects/AccessoriesPage";
 import { AudioProfessionalsPage } from "../pageobjects/AudioProfessionalsPage";
 import { AudioSoftwarePage } from "../pageobjects/AudioSoftwarePage";
